@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portal Rasmi Unit KOKO - SJK(T) Rawang</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'] },
+  colors: { gold: { 400:'#facc15', 500:'#eab308', 600:'#ca8a04' } } } } };
+</script>
+<style>
+@media print {
+  body { background:#fff !important; margin:0 !important; padding:0 !important; }
+  body * { visibility:hidden; }
+  #a4-print-target, #a4-print-target * { visibility:visible; }
+  #a4-print-target { position:absolute; left:0; top:0; width:100% !important; max-width:100% !important; box-shadow:none !important; border:none !important; padding:8mm !important; margin:0 !important; }
+  .no-print { display:none !important; }
+}
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:9999px; }
+.a4-sheet { background:#fff; box-shadow:0 10px 30px -5px rgba(15,37,68,.12); border:1px solid #e2e8f0; }
+</style>
+</head>
+<body class="bg-[#f4f6f9] text-slate-800 font-sans min-h-screen flex overflow-x-hidden">
+
+<div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-slate-950/60 z-40 lg:hidden no-print"></div>
+
+<!-- BAR SISI -->
+<aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-[#0f2544] text-white flex flex-col shrink-0 transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl no-print">
+  <div class="p-4 border-b border-white/10 flex items-center justify-between gap-2.5">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-[#183661] border border-gold-500/60 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved text-gold-400 text-lg"></i></div>
+      <div class="min-w-0">
+        <p class="text-[9px] font-extrabold uppercase tracking-wider text-gold-400">PORTAL RASMI UNIT KOKO</p>
+        <h1 id="sb-school-name" class="font-black text-sm text-white tracking-tight truncate">SJK(T) RAWANG</h1>
+        <p class="text-[10px] text-slate-300 font-medium truncate">Kod Sekolah: <span class="sb-school-code"></span></p>
+      </div>
+    </div>
+    <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-slate-300 p-1.5"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+    <div>
+      <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">MENU UTAMA</p>
+      <nav class="space-y-1">
+        <button onclick="switchTab('dashboard')" data-nav="dashboard" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition text-left"><i class="fa-solid fa-chart-pie w-4 text-center"></i><span>Papan Pemuka</span></button>
+        <button onclick="switchTab('kehadiran')" data-nav="kehadiran" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition text-left"><i class="fa-solid fa-clipboard-user w-4 text-center"></i><span>e-Kehadiran (1-12)</span></button>
+        <button onclick="switchTab('opr')" data-nav="opr" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition text-left"><i class="fa-solid fa-file-lines w-4 text-center"></i><span>Laporan Aktiviti (OPR)</span></button>
+        <button onclick="switchTab('murid')" data-nav="murid" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition text-left"><i class="fa-solid fa-user-graduate w-4 text-center"></i><span>Murid, Kelas &amp; PAJSK</span></button>
+        <button onclick="switchTab('dasar')" data-nav="dasar" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition text-left"><i class="fa-solid fa-calendar-check w-4 text-center"></i><span>Dasar &amp; Takwim KOKO</span></button>
+        <button onclick="switchTab('fail')" data-nav="fail" class="sidebar-nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <span class="flex items-center gap-3 min-w-0"><i class="fa-solid fa-folder-open w-4 text-center shrink-0"></i><span class="truncate">Fail KOKO 2027 (A4/Word)</span></span>
+          <span id="sidebar-completion-badge" class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-extrabold shrink-0">50%</span>
+        </button>
+      </nav>
+    </div>
+    <div>
+      <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">PENTADBIRAN</p>
+      <nav class="space-y-1">
+        <button onclick="switchTab('jawatankuasa')" data-nav="jawatankuasa" class="sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition text-left"><i class="fa-solid fa-sitemap w-4 text-center"></i><span>JK Induk KOKO &amp; Guru</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="p-3 border-t border-white/10 bg-[#09182e]/70 space-y-2.5">
+    <div class="flex items-center gap-2.5 px-1">
+      <div id="sb-initials" class="w-8 h-8 rounded-full bg-gold-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">SK</div>
+      <div class="min-w-0">
+        <p id="sb-suko-name" class="text-[11px] font-extrabold text-white truncate">-</p>
+        <p class="text-[10px] text-slate-400 truncate">Setiausaha Unit Kokurikulum</p>
+      </div>
+    </div>
+    <button id="sidebar-mode-indicator" onclick="toggleAdminFromSidebar()" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 flex items-center justify-center gap-2 transition">
+      <i class="fa-solid fa-eye text-gold-400"></i><span>Mod Paparan Guru</span>
+    </button>
+  </div>
+</aside>
+
+<!-- KANDUNGAN -->
+<div class="flex-1 flex flex-col min-w-0">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 py-3 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleMobileSidebar(true)" class="lg:hidden w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-bars"></i></button>
+        <div class="min-w-0">
+          <h2 id="topbar-title" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">Papan Pemuka Utama</h2>
+          <p id="topbar-subtitle" class="text-[11px] sm:text-xs text-slate-500 truncate"></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+          <i class="fa-regular fa-calendar text-amber-600"></i><span id="topbar-date-label"></span>
+        </div>
+        <button onclick="switchTab('fail')" title="Kelengkapan Fail" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-extrabold">
+          <span>✅</span><span id="topbar-completion-pct">50%</span>
+        </button>
+        <button id="btn-topbar-admin" onclick="openAdminModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0f2544] hover:bg-[#183661] text-white text-xs font-extrabold"><i class="fa-solid fa-lock text-gold-400"></i><span>Mod Pentadbiran</span></button>
+        <button id="btn-topbar-admin-active" onclick="logoutAdmin()" class="hidden flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold"><i class="fa-solid fa-unlock"></i><span>Pentadbir Aktif (Keluar)</span></button>
+      </div>
+    </div>
+    <div id="admin-toolbar" class="hidden max-w-7xl mx-auto mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-amber-800 font-bold">
+        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-extrabold text-[11px]">AKSES PENTADBIR</span>
+        <span>Kawalan penuh: Tetapan Sekolah, Murid, Hebahan, Takwim, Unit &amp; CSV.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="openSettingsModal()" class="px-2.5 py-1.5 rounded-lg bg-gold-500 text-slate-950 font-extrabold text-[11px] hover:bg-gold-400"><i class="fa-solid fa-gear mr-1"></i> Tetapan Sekolah</button>
+        <button onclick="openStudentModal()" class="px-2.5 py-1.5 rounded-lg bg-[#0f2544] text-white font-bold text-[11px]"><i class="fa-solid fa-user-plus mr-1"></i> + Murid</button>
+        <button onclick="openAnnouncementModal()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-[11px]"><i class="fa-solid fa-bullhorn mr-1"></i> + Hebahan</button>
+        <button onclick="openTakwimModal()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px]"><i class="fa-solid fa-calendar-plus mr-1"></i> + Takwim</button>
+        <button onclick="exportCSV()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 font-bold text-[11px]"><i class="fa-solid fa-file-csv mr-1"></i> Eksport CSV</button>
+        <button onclick="openResetModal()" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px]"><i class="fa-solid fa-rotate-left mr-1"></i> Set Semula</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="portal-section space-y-5">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0f2544] via-[#163663] to-[#1e4b8a] text-white p-5 sm:p-6 shadow-sm">
+        <div class="relative z-10 max-w-3xl">
+          <h3 class="text-lg sm:text-xl font-black">Selamat Datang ke Portal e-KOKO <span class="sb-school-upper"></span></h3>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-1.5 leading-relaxed">Pantau e-Kehadiran mingguan, Laporan Aktiviti (OPR), PAJSK &amp; SEGAK Tahap 2, Takwim 12 Bulan Kumpulan B (Selangor) serta direktori Jawatankuasa Induk Kokurikulum secara bersepadu.</p>
+        </div>
+        <div class="hidden md:flex items-center justify-center absolute right-6 inset-y-0 opacity-15 pointer-events-none"><i class="fa-solid fa-school text-8xl"></i></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">UNIT &amp; KEAHLIAN MURID</p>
+              <div class="flex items-baseline gap-1.5 mt-1.5"><span id="kpi-total-students" class="text-3xl font-black text-slate-900">0</span><span class="text-xs font-semibold text-slate-500">murid aktif</span></div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-users"></i></div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex justify-between text-xs">
+            <span id="kpi-unit-split" class="text-slate-500 font-medium"></span>
+            <span id="kpi-unit-count" class="font-extrabold text-emerald-600"></span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">REKOD OPR &amp; KEHADIRAN</p>
+              <div class="flex items-baseline gap-1.5 mt-1.5"><span id="kpi-opr-count" class="text-3xl font-black text-amber-600">0</span><span class="text-xs font-semibold text-slate-500">laporan OPR</span></div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-clipboard-check"></i></div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex justify-between text-xs">
+            <span id="kpi-att-sessions" class="text-slate-500 font-medium"></span>
+            <span id="kpi-att-pct" class="font-extrabold text-amber-600"></span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">PENTAKSIRAN PAJSK &amp; SEGAK</p>
+              <div class="mt-1.5"><span id="kpi-segak-main" class="text-2xl font-black text-emerald-600">-</span></div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-award"></i></div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 flex justify-between text-xs">
+            <span class="text-slate-500 font-medium">Ujian SEGAK &amp; BMI Tahap 2</span>
+            <span id="kpi-segak-pct" class="font-extrabold text-emerald-600"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <div class="flex items-center justify-between mb-3.5">
+          <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><i class="fa-solid fa-bullhorn text-amber-500"></i><span>Hebahan Unit Kokurikulum</span></h3>
+          <div class="flex items-center gap-2">
+            <button id="btn-dash-add-hebahan" onclick="openAnnouncementModal()" class="hidden px-2.5 py-1 rounded-lg bg-[#0f2544] text-white text-[11px] font-bold">+ Tambah Hebahan</button>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-extrabold">Terkini</span>
+          </div>
+        </div>
+        <div id="dash-hebahan-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><i class="fa-solid fa-scale-balanced text-blue-700"></i><span>D4. Ketetapan &amp; Dasar Pengoperasian</span></h3>
+            <button onclick="switchTab('dasar')" class="text-xs font-bold text-blue-700 hover:underline">Lihat Semua &rarr;</button>
+          </div>
+          <div id="dash-dasar" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2"><i class="fa-solid fa-calendar-days text-amber-600"></i><span>D5. Takwim Khusus Kokurikulum 2027</span></h3>
+            <button onclick="switchTab('dasar')" class="text-xs font-bold text-blue-700 hover:underline">Jadual Penuh &rarr;</button>
+          </div>
+          <div id="dash-takwim-preview" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#065f46] text-white p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-gold-400 text-lg shrink-0"><i class="fa-solid fa-file-word"></i></div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-900/80 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider">FAIL DIGITAL KOKO 2027</span>
+              <span id="banner-completion-text" class="text-xs font-extrabold text-gold-400"></span>
+            </div>
+            <h4 class="text-sm sm:text-base font-black mt-1">Dokumen Fail KOKO, Kalendar 12 Bulan &amp; Muat Turun Word / Cetak A4</h4>
+            <p class="text-[11px] sm:text-xs text-emerald-100/90 mt-0.5">Jana Kulit Fail, Carta Organisasi, Takwim 12 Bulan Kumpulan B &amp; Fail Penuh secara automatik.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="openDocumentDirect('takwim')" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold"><i class="fa-solid fa-calendar-days text-gold-400 mr-1"></i> Takwim 12 Bulan</button>
+          <button onclick="openDocumentDirect('penuh')" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 text-xs font-extrabold"><i class="fa-solid fa-folder-open mr-1"></i> Buka Dokumen Fail</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-KEHADIRAN -->
+    <section id="sec-kehadiran" class="portal-section hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+          <div>
+            <h3 class="font-extrabold text-base text-slate-900 flex items-center gap-2"><i class="fa-solid fa-clipboard-user text-[#0f2544]"></i> Rekod e-Kehadiran Mingguan (Perjumpaan 1 – 12)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Jumlah hadir dipautkan automatik ke Laporan OPR</p>
+          </div>
+          <span id="att-live-badge" class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">Hadir: 0 / 0 (0%)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tarikh Perjumpaan</label><input type="date" id="att-date" onchange="renderAttendanceList()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" /></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Perjumpaan Ke-</label><select id="att-meeting-no" onchange="renderAttendanceList()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"></select></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Bidang Kokurikulum</label>
+            <select id="att-category" onchange="populateAttUnits()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white">
+              <option value="Badan Beruniform">Badan Beruniform</option><option value="Kelab & Persatuan">Kelab &amp; Persatuan</option><option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+            </select></div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Unit Kokurikulum</label><select id="att-unit" onchange="renderAttendanceList()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"></select></div>
+        </div>
+        <div class="mt-3.5 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2"><span class="w-7 h-7 rounded-lg bg-[#0f2544] text-gold-400 flex items-center justify-center"><i class="fa-solid fa-user-tie"></i></span><span>Penyelaras Unit: <strong id="att-coordinator-label">-</strong></span></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="markAllAttendance('Hadir')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"><i class="fa-solid fa-check-double mr-1"></i> Semua Hadir</button>
+            <button type="button" onclick="saveAttendanceRecord()" class="px-4 py-1.5 rounded-xl bg-[#0f2544] hover:bg-[#183661] text-white text-xs font-bold"><i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Kehadiran</button>
+          </div>
+        </div>
+        <div id="att-student-list" class="mt-4 divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <div class="flex items-center justify-between mb-3"><h3 class="font-extrabold text-sm">Sejarah Perjumpaan Direkodkan</h3><span id="att-history-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0 Rekod</span></div>
+        <div class="overflow-x-auto"><table class="w-full text-left text-xs">
+          <thead><tr class="bg-slate-50 text-slate-600 uppercase border-y border-slate-200"><th class="py-2.5 px-3">Tarikh</th><th class="py-2.5 px-3">Perjumpaan</th><th class="py-2.5 px-3">Unit</th><th class="py-2.5 px-3">Kehadiran</th><th class="py-2.5 px-3 text-right">Tindakan</th></tr></thead>
+          <tbody id="att-history-tbody" class="divide-y divide-slate-100"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- OPR -->
+    <section id="sec-opr" class="portal-section hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 h-fit">
+          <h3 class="font-extrabold text-base flex items-center gap-2 pb-3 border-b border-slate-100"><i class="fa-solid fa-file-circle-plus text-amber-600"></i> Borang One Page Report (OPR)</h3>
+          <form id="opr-form" onsubmit="submitOPR(event)" class="space-y-3 mt-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Unit Kokurikulum *</label><select id="opr-unit" onchange="autoFillOPRDetails()" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"></select></div>
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Penyelaras Unit (Auto) *</label><select id="opr-coordinator" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-blue-50/50"></select></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tarikh *</label><input type="date" id="opr-date" onchange="autoFillOPRAttendanceCount()" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold" /></div>
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Perjumpaan *</label><select id="opr-meeting-no" onchange="autoFillOPRAttendanceCount()" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select></div>
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Kehadiran (Auto) *</label><input type="text" id="opr-attendance-count" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-emerald-50" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Masa *</label><input type="text" id="opr-time" required value="2.00 petang – 4.00 petang" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tempat *</label><input type="text" id="opr-venue" required placeholder="Contoh: Padang sekolah" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+            </div>
+            <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tajuk Aktiviti *</label><input type="text" id="opr-title" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Objektif Aktiviti *</label><textarea id="opr-objective" rows="2" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Ringkasan Pelaksanaan *</label><textarea id="opr-summary" rows="2" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Nilai Sivik / KBAT *</label><input type="text" id="opr-civic" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Refleksi / Impak *</label><input type="text" id="opr-reflection" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Gambar Aktiviti 1</label>
+                <input type="file" id="opr-img-input-1" accept="image/*" onchange="handleOPRImageUpload(event,1)" class="w-full text-[11px] text-slate-500" />
+                <div id="opr-img-box-1" class="hidden mt-1.5 relative rounded-xl overflow-hidden border border-slate-200"><img id="opr-img-preview-1" src="" class="w-full h-24 object-cover" /><button type="button" onclick="removeOPRImage(1)" class="absolute top-1 right-1 bg-rose-600 text-white w-5 h-5 rounded-full text-[10px]"><i class="fa-solid fa-xmark"></i></button></div></div>
+              <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Gambar Aktiviti 2</label>
+                <input type="file" id="opr-img-input-2" accept="image/*" onchange="handleOPRImageUpload(event,2)" class="w-full text-[11px] text-slate-500" />
+                <div id="opr-img-box-2" class="hidden mt-1.5 relative rounded-xl overflow-hidden border border-slate-200"><img id="opr-img-preview-2" src="" class="w-full h-24 object-cover" /><button type="button" onclick="removeOPRImage(2)" class="absolute top-1 right-1 bg-rose-600 text-white w-5 h-5 rounded-full text-[10px]"><i class="fa-solid fa-xmark"></i></button></div></div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0f2544] hover:bg-[#183661] text-white font-bold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane text-gold-400"></i> Simpan Laporan OPR</button>
+          </form>
+        </div>
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between"><h3 class="font-extrabold text-base">Arkib Laporan OPR</h3>
+            <select id="opr-filter-unit" onchange="renderOPRList()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white"><option value="SEMUA">Semua Unit</option></select></div>
+          <div id="opr-cards-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MURID -->
+    <section id="sec-murid" class="portal-section hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+          <div><h3 class="font-extrabold text-base">Pangkalan Data Murid, Kelas &amp; PAJSK / SEGAK</h3><p class="text-xs text-slate-500">Keahlian 3 bidang kokurikulum, skor PAJSK, keputusan SEGAK dan pencapaian</p></div>
+          <button id="btn-murid-add" onclick="openStudentModal()" class="hidden px-3.5 py-2 rounded-xl bg-[#0f2544] text-white text-xs font-bold"><i class="fa-solid fa-user-plus mr-1 text-gold-400"></i> Tambah Murid</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mt-4">
+          <div class="sm:col-span-2 relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i><input type="text" id="student-search-input" oninput="renderStudentsTable()" placeholder="Cari nama murid, kelas atau pencapaian..." class="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2 text-xs" /></div>
+          <select id="student-class-filter" onchange="renderStudentsTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"></select>
+          <select id="student-unit-filter" onchange="renderStudentsTable()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"></select>
+        </div>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-xs">
+            <thead><tr class="bg-slate-50 text-slate-600 uppercase border-b border-slate-200"><th class="py-2.5 px-3">Bil</th><th class="py-2.5 px-3">Nama &amp; Kelas</th><th class="py-2.5 px-3">Badan Beruniform</th><th class="py-2.5 px-3">Kelab &amp; Persatuan</th><th class="py-2.5 px-3">Sukan (1M1S)</th><th class="py-2.5 px-3">PAJSK &amp; SEGAK</th><th class="py-2.5 px-3">Pencapaian</th><th class="py-2.5 px-3 text-right">Tindakan</th></tr></thead>
+            <tbody id="students-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASAR & TAKWIM -->
+    <section id="sec-dasar" class="portal-section hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 h-fit space-y-3">
+          <h3 class="font-extrabold text-base flex items-center gap-2 pb-2.5 border-b border-slate-100"><i class="fa-solid fa-scale-balanced text-blue-700"></i> Ketetapan Induk Pengoperasian Kokurikulum</h3>
+          <div id="dasar-list" class="space-y-2.5 text-xs"></div>
+        </div>
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div><h3 class="font-extrabold text-base">Takwim Induk Mesyuarat, Program &amp; Cuti Kumpulan B (2027)</h3><p class="text-xs text-slate-500">Kalendar persekolahan Negeri Selangor</p></div>
+            <div class="flex gap-2">
+              <button id="btn-dasar-add-takwim" onclick="openTakwimModal()" class="hidden px-3 py-1.5 rounded-xl bg-[#0f2544] text-white text-xs font-bold">+ Tambah Tarikh</button>
+              <button onclick="openDocumentDirect('takwim')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Kalendar 12 Bulan A4 &rarr;</button>
+            </div>
+          </div>
+          <div id="dasar-full-takwim-list" class="mt-3.5 divide-y divide-slate-100 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIL -->
+    <section id="sec-fail" class="portal-section hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3.5">
+        <div class="flex items-center gap-2.5">
+          <button onclick="switchTab('dashboard')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-xs shrink-0">&lt; Utama</button>
+          <div class="min-w-0">
+            <select id="doc-selector" onchange="changeActiveDocument(this.value)" class="w-full font-extrabold text-sm bg-transparent focus:outline-none cursor-pointer">
+              <option value="takwim">📅 1. Takwim Kokurikulum 2027 (Kalendar 12 Bulan)</option>
+              <option value="kulit">📘 2. Kulit Fail Induk Kokurikulum</option>
+              <option value="carta">🏛️ 3. Carta Organisasi Induk &amp; Agihan Tugas Unit</option>
+              <option value="penuh">📚 4. Fail Penuh Kokurikulum 2027 (Gabungan)</option>
+              <option value="buku">📖 5. Buku Pengurusan Kokurikulum 2027 (DRAF)</option>
+            </select>
+            <p id="doc-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button onclick="exportDocumentWord()" class="py-2.5 px-4 rounded-xl bg-[#0f2544] hover:bg-[#183661] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-file-word text-gold-400"></i><span>Muat Turun Word</span></button>
+          <button onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-print"></i><span>Cetak A4</span></button>
+          <button onclick="toggleDocumentEditMode()" class="py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-pen-to-square text-amber-600"></i><span id="btn-edit-doc-label">Sunting Teks</span></button>
+          <button onclick="openDocumentDirect('penuh')" class="py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-book-open text-gold-400"></i><span>Jana Fail Penuh</span></button>
+        </div>
+        <div id="doc-inline-editor" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between"><h4 class="font-extrabold text-xs">Sunting Maklumat Rasmi Dokumen A4</h4><button onclick="saveDocumentCustomNotes()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Simpan Perubahan</button></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tajuk Sesi Persekolahan</label><input type="text" id="edit-doc-session" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pengesah (Guru Besar)</label><input type="text" id="edit-doc-gpk" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold" /></div>
+          </div>
+          <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Catatan Kaki Cuti &amp; Pekeliling KPM / JPN Selangor</label><textarea id="edit-doc-footnote" rows="2" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"></textarea></div>
+        </div>
+      </div>
+      <div id="a4-print-target" class="a4-sheet rounded-2xl p-5 sm:p-8 mx-auto max-w-4xl text-slate-900"></div>
+    </section>
+
+    <!-- JAWATANKUASA -->
+    <section id="sec-jawatankuasa" class="portal-section hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div><h3 class="font-extrabold text-base">Jawatankuasa Induk Kokurikulum <span class="sb-school-upper"></span></h3><p class="text-xs text-slate-500">Portfolio induk pengurusan kokurikulum &amp; sukan sekolah</p></div>
+          <button id="btn-jk-manage-units" onclick="openUnitModal()" class="hidden px-3.5 py-1.5 rounded-xl bg-[#0f2544] text-white text-xs font-bold"><i class="fa-solid fa-sliders mr-1 text-gold-400"></i> Urus Penyelaras Unit</button>
+        </div>
+        <div id="jk-committee-grid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div id="jk-rumah" class="mt-4"></div>
+        <div id="jk-programs" class="mt-5"></div>
+        <div id="jk-unit-members" class="mt-5"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div><h3 class="font-extrabold text-base">Direktori Guru &amp; Tugas Kokurikulum</h3><p class="text-xs text-slate-500">Dijana daripada Tetapan Sekolah dan agihan penyelaras unit</p></div>
+          <span id="teacher-dir-count" class="px-3 py-1 rounded-xl bg-blue-50 text-blue-800 text-xs font-extrabold"></span>
+        </div>
+        <div class="mt-3.5 relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i><input type="text" id="teacher-search-input" oninput="renderTeacherDirectory()" placeholder="Cari nama guru atau unit..." class="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2 text-xs" /></div>
+        <div id="teacher-directory-grid" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL: LOGIN -->
+<div id="modal-admin-login" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 no-print">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center gap-2.5"><div class="w-10 h-10 rounded-2xl bg-[#0f2544] text-gold-400 flex items-center justify-center"><i class="fa-solid fa-key"></i></div>
+        <div><h3 class="font-extrabold text-sm">Mod Pentadbiran</h3><p class="text-[11px] text-slate-500 sb-school-name-plain"></p></div></div>
+      <button onclick="closeModal('modal-admin-login')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form onsubmit="verifyAdminPassword(event)" class="mt-4 space-y-3.5">
+      <div><label class="block text-xs font-bold text-slate-600 mb-1">Kata Laluan Pentadbiran</label>
+        <input type="password" id="admin-password-input" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold" />
+        <p id="admin-login-error" class="hidden text-xs font-bold text-rose-600 mt-1.5"><i class="fa-solid fa-circle-exclamation mr-1"></i> Kata laluan tidak sah.</p></div>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('modal-admin-login')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Batal</button><button type="submit" class="px-5 py-2 rounded-xl bg-[#0f2544] text-white text-xs font-bold">Sahkan Akses</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: TETAPAN SEKOLAH -->
+<div id="modal-settings" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 overflow-y-auto no-print">
+  <div class="bg-white rounded-3xl max-w-2xl w-full p-5 shadow-2xl my-auto">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100"><h3 class="font-extrabold text-base">Tetapan Sekolah &amp; Senarai Guru</h3><button onclick="closeModal('modal-settings')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+    <form onsubmit="saveSettings(event)" class="mt-3.5 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2"><label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Sekolah *</label><input type="text" id="set-name" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" /></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Kod Sekolah *</label><input type="text" id="set-code" required placeholder="cth: BBDxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold uppercase" /></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">PPD</label><input type="text" id="set-ppd" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Kata Laluan Pentadbir *</label><input type="text" id="set-password" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" /></div>
+      </div>
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Senarai Guru (satu nama setiap baris) *</label><textarea id="set-teachers" rows="7" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold uppercase"></textarea></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pengesah (Guru Besar)</label><input type="text" id="set-gpk" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" /></div>
+        <div></div>
+        <div class="sm:col-span-2"><label class="block text-[11px] font-bold text-slate-600 mb-1">Jawatankuasa Induk (satu baris: JAWATAN | NAMA)</label><textarea id="set-committee" rows="9" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold"></textarea></div>
+      </div>
+      <p class="text-[11px] text-slate-500">Selepas menukar senarai guru, buka semula Tetapan untuk memilih setiausaha daripada senarai baharu.</p>
+      <div class="flex justify-between gap-2 pt-2 border-t border-slate-100">
+        <span></span>
+        <div class="flex gap-2"><button type="button" onclick="closeModal('modal-settings')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Batal</button><button type="submit" class="px-5 py-2 rounded-xl bg-[#0f2544] text-white text-xs font-bold">Simpan Tetapan</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: HEBAHAN -->
+<div id="modal-announcement" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 no-print">
+  <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl">
+    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100"><h3 class="font-extrabold text-sm">Tambah Hebahan Unit Kokurikulum</h3><button onclick="closeModal('modal-announcement')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+    <form onsubmit="addAnnouncement(event)" class="mt-3 space-y-3">
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori / Jawatan *</label><input type="text" id="ann-category" required placeholder="SETIAUSAHA UNIT KOKURIKULUM" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold uppercase" /></div>
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tag Masa *</label><select id="ann-tag" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"><option>Hari Ini</option><option>Minggu Ini</option><option>Setiap Rabu</option><option>Penting</option></select></div>
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tajuk *</label><input type="text" id="ann-title" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" /></div>
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Keterangan *</label><textarea id="ann-desc" rows="3" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea></div>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('modal-announcement')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Batal</button><button type="submit" class="px-4 py-2 rounded-xl bg-[#0f2544] text-white text-xs font-bold">Siarkan</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: TAKWIM -->
+<div id="modal-takwim" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 overflow-y-auto no-print">
+  <div class="bg-white rounded-3xl max-w-xl w-full p-5 shadow-2xl my-auto">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100"><h3 class="font-extrabold text-sm">Tambah Tarikh Mesyuarat / Program Takwim 2027</h3><button onclick="closeModal('modal-takwim')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+    <form onsubmit="addTakwimEvent(event)" class="mt-3 space-y-3">
+      <div class="grid grid-cols-2 gap-2.5">
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Tarikh *</label><input type="date" id="tk-date" required value="2027-02-10" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" /></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori *</label><select id="tk-type" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-white"><option value="mesyuarat">Mesyuarat Induk</option><option value="perjumpaan">Program / Perjumpaan</option><option value="cuti_sekolah">Cuti Sekolah Kumpulan B</option><option value="cuti_umum">Cuti Umum</option></select></div>
+      </div>
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Program / Mesyuarat *</label><input type="text" id="tk-title" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold" /></div>
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Label Lencana *</label><input type="text" id="tk-badge" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('modal-takwim')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Batal</button><button type="submit" class="px-4 py-2 rounded-xl bg-[#0f2544] text-white text-xs font-bold">Simpan Takwim</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: MURID -->
+<div id="modal-student" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 overflow-y-auto no-print">
+  <div class="bg-white rounded-3xl max-w-lg w-full p-5 shadow-2xl my-auto">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100"><h3 id="modal-student-title" class="font-extrabold text-base">Tambah Murid Baharu</h3><button onclick="closeModal('modal-student')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+    <form onsubmit="saveStudentForm(event)" class="mt-3.5 space-y-3">
+      <input type="hidden" id="edit-student-id" />
+      <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Penuh Murid *</label><input type="text" id="stu-name" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs uppercase font-bold" /></div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Kelas *</label><select id="stu-class" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Badan Beruniform *</label><select id="stu-uniform" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Kelab &amp; Persatuan *</label><select id="stu-club" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Sukan &amp; Permainan *</label><select id="stu-sport" required class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-bold bg-white"></select></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Markah PAJSK</label><input type="text" id="stu-pajsk" placeholder="85.0% (Gred A)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Keputusan SEGAK</label><select id="stu-segak" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white"><option>Gred A (Cergas)</option><option>Gred B (Sederhana Cergas)</option><option>Gred C (Kurang Cergas)</option><option>Tahap 1 (Belum Diuji)</option></select></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Peringkat Pencapaian</label><select id="stu-level" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white"><option value="">Penyertaan Aktif</option><option>Sekolah</option><option>Zon</option><option>MSSD Gombak</option><option>MSSS Selangor</option><option>Kebangsaan</option></select></div>
+        <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Butiran Pencapaian</label><input type="text" id="stu-achievement" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" /></div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100"><button type="button" onclick="closeModal('modal-student')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Batal</button><button type="submit" class="px-5 py-2 rounded-xl bg-[#0f2544] text-white text-xs font-bold">Simpan Rekod</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: UNIT -->
+<div id="modal-units" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 overflow-y-auto no-print">
+  <div class="bg-white rounded-3xl max-w-xl w-full p-5 shadow-2xl my-auto">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100"><h3 class="font-extrabold text-base">Urus Penyelaras Unit Kokurikulum</h3><button onclick="closeModal('modal-units')" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button></div>
+    <div id="manage-units-container" class="mt-3 max-h-96 overflow-y-auto space-y-3 pr-1"></div>
+  </div>
+</div>
+
+<!-- MODAL: OPR -->
+<div id="modal-opr-view" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4 overflow-y-auto no-print">
+  <div class="bg-white rounded-3xl max-w-3xl w-full p-5 shadow-2xl my-auto">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-200"><h3 class="font-extrabold text-sm">Pratonton One Page Report (OPR)</h3>
+      <div class="flex items-center gap-2"><button onclick="printOPRFromModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold"><i class="fa-solid fa-print mr-1"></i> Cetak OPR A4</button><button onclick="closeModal('modal-opr-view')" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500"><i class="fa-solid fa-xmark"></i></button></div></div>
+    <div id="opr-modal-sheet" class="mt-3 p-5 border-2 border-[#0f2544] rounded-2xl bg-white"></div>
+  </div>
+</div>
+
+<!-- MODAL: RESET -->
+<div id="modal-reset" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 no-print">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl">
+    <h3 class="font-extrabold text-base">Set Semula Data Asal?</h3>
+    <p class="text-xs text-slate-600 mt-1.5">Semua tetapan, guru, unit, murid, hebahan, takwim dan laporan akan dikosongkan kepada templat asal.</p>
+    <div class="flex justify-end gap-2 mt-4"><button onclick="closeModal('modal-reset')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Batal</button><button onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Ya, Set Semula</button></div>
+  </div>
+</div>
+
+<div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none no-print"></div>
+
+<script>
+const STORAGE_KEY = 'portal_ekoko_sjkt_rawang_v3';
+const ADMIN_SESSION_KEY = 'portal_ekoko_sjkt_rawang_admin_v1';
+
+// ===== DATA ASAL (TEMPLAT) — SUNTING MELALUI "TETAPAN SEKOLAH" =====
+const DEFAULT_DATA = {
+  school: {
+    name: "SJK(T) RAWANG",
+    code: "ISI KOD SEKOLAH",
+    ppd: "PPD Gombak, Selangor",
+    password: "rawang2027",
+    gpk: "GPK Kokurikulum SJK(T) Rawang",
+    suKoko: "GURU 1 (SILA KEMAS KINI)",
+    suSukan: "GURU 2 (SILA KEMAS KINI)",
+    suPajsk: "GURU 3 (SILA KEMAS KINI)",
+    segak: "GURU 4 (SILA KEMAS KINI)",
+    teachers: [
+      "GURU 1 (SILA KEMAS KINI)","GURU 2 (SILA KEMAS KINI)","GURU 3 (SILA KEMAS KINI)","GURU 4 (SILA KEMAS KINI)",
+      "GURU 5 (SILA KEMAS KINI)","GURU 6 (SILA KEMAS KINI)","GURU 7 (SILA KEMAS KINI)","GURU 8 (SILA KEMAS KINI)"
+    ]
+  },
+  classes: ["Prasekolah","Tahun 1","Tahun 2","Tahun 3","Tahun 4","Tahun 5","Tahun 6"],
+  docMeta: {
+    sessionTitle: "Kumpulan B (Negeri Selangor • Isnin – Jumaat) • Sesi Persekolahan 2027",
+    footnote: "Cuti Kumpulan B: Cuti Penggal 1, Cuti Pertengahan Tahun, Cuti Penggal 2 & Cuti Akhir Persekolahan tertakluk kepada Takwim Rasmi KPM / JPN Selangor serta Hari Kelepasan Am Negeri Selangor. Sila sahkan tarikh dengan pekeliling terkini."
+  },
+  units: {
+    "Badan Beruniform": [
+      { name: "Persekutuan Pengakap Malaysia (Pengakap)" },
+      { name: "Kadet Remaja Sekolah (KRS)" },
+      { name: "Persatuan Bulan Sabit Merah (PBSM)" }
+    ],
+    "Kelab & Persatuan": [
+      { name: "Kelab Bahasa Tamil" },
+      { name: "Kelab Bahasa Melayu" },
+      { name: "Kelab Sains & Matematik" },
+      { name: "Kelab Seni & Kebudayaan" }
+    ],
+    "Sukan & Permainan": [
+      { name: "Bola Sepak" },
+      { name: "Badminton" },
+      { name: "Olahraga" },
+      { name: "Hoki" }
+    ]
+  },
+  dasar: [
+    ["Penyertaan Wajib 1 Murid 1 Sukan (1M1S)", "Setiap murid Tahun 4 hingga Tahun 6 wajib mendaftar dalam 1 Badan Beruniform, 1 Kelab/Persatuan, dan 1 Sukan & Permainan."],
+    ["Waktu Perjumpaan Mingguan", "Perjumpaan mingguan dilaksanakan mengikut jadual sekolah (cadangan: setiap Rabu jam 2.00 – 4.00 petang) dengan pakaian seragam lengkap pada minggu pertama setiap bulan. Sila selaraskan dengan keputusan mesyuarat sekolah."],
+    ["Pelaporan e-Kehadiran & OPR", "Penyelaras unit merekod kehadiran dan menghantar One Page Report (OPR) dalam tempoh 48 jam selepas aktiviti untuk semakan Setiausaha Kokurikulum dan GPK Kokurikulum."],
+    ["Penilaian PAJSK & Ujian SEGAK", "Ujian SEGAK & BMI dilaksanakan dua kali setahun di bawah seliaan Penyelaras SEGAK dan Setiausaha PAJSK; markah PAJSK dikunci masuk sebelum tarikh tutup KPM."],
+    ["Keselamatan & Kebenaran Waris", "Surat kebenaran ibu bapa/penjaga dan pematuhan SOP keselamatan stor sukan serta padang wajib dipatuhi sebelum latihan."]
+  ],
+  announcements: [
+    { id:"ann-1", category:"SETIAUSAHA UNIT KOKURIKULUM", tag:"Penting", color:"blue", title:"Mesyuarat Jawatankuasa Induk Kokurikulum Bil. 1/2027", desc:"Semua penyelaras unit diminta mengemas kini takwim, senarai ahli dan tugasan unit masing-masing." },
+    { id:"ann-2", category:"SETIAUSAHA SUKAN", tag:"Minggu Ini", color:"amber", title:"Pendaftaran Murid 1M1S", desc:"Pendaftaran keahlian Badan Beruniform, Kelab & Persatuan serta Sukan & Permainan bagi sesi 2027." },
+    { id:"ann-3", category:"PENYELARAS SEGAK & PAJSK", tag:"Penting", color:"emerald", title:"Pelaksanaan Ujian SEGAK & BMI Penggal 1", desc:"Ujian kecergasan fizikal murid Tahap 2 akan direkod dalam portal PAJSK." }
+  ],
+  takwimYear: 2027,
+  takwimEvents: [
+    { id:"tk-1", date:"2027-01-01", type:"cuti_umum", title:"Tahun Baharu 2027", badge:"Cuti Umum" },
+    { id:"tk-2", date:"2027-01-06", type:"mesyuarat", title:"Mesyuarat Induk Kokurikulum Bil. 1/2027", badge:"Mesyuarat" },
+    { id:"tk-3", date:"2027-01-13", type:"perjumpaan", title:"Pendaftaran Ahli Unit Beruniform, Kelab & Sukan (1M1S)", badge:"KOKO" },
+    { id:"tk-4", date:"2027-04-07", type:"mesyuarat", title:"Mesyuarat Induk Kokurikulum Bil. 2/2027", badge:"Mesyuarat" },
+    { id:"tk-5", date:"2027-04-21", type:"perjumpaan", title:"Ujian Kecergasan SEGAK & BMI Fasa 1", badge:"SEGAK" },
+    { id:"tk-6", date:"2027-05-01", type:"cuti_umum", title:"Hari Pekerja", badge:"Cuti Umum" },
+    { id:"tk-7", date:"2027-07-14", type:"mesyuarat", title:"Mesyuarat Induk Kokurikulum Bil. 3/2027", badge:"Mesyuarat" },
+    { id:"tk-8", date:"2027-08-31", type:"cuti_umum", title:"Hari Kebangsaan", badge:"Cuti Umum" },
+    { id:"tk-9", date:"2027-09-16", type:"cuti_umum", title:"Hari Malaysia", badge:"Cuti Umum" },
+    { id:"tk-10", date:"2027-10-13", type:"perjumpaan", title:"Ujian SEGAK Fasa 2 & Kemas Kini PAJSK", badge:"PAJSK" },
+    { id:"tk-11", date:"2027-11-10", type:"mesyuarat", title:"Mesyuarat Induk Bil. 4/2027 & Hari Anugerah Kokurikulum", badge:"Anugerah" },
+    { id:"tk-12", date:"2027-12-25", type:"cuti_umum", title:"Hari Krismas", badge:"Cuti Umum" }
+  ],
+  students: [],
+  attendanceRecords: [],
+  oprReports: []
+};
+
+// ===== DATA SEBENAR SJK(T) RAWANG 2027 (daripada Carta Organisasi & Jawatankuasa Unit Kokurikulum 2027) =====
+const T = {
+  sivagami:"SIVAGAMI SUNDARI A/P THRUVANKADAM", shanker:"SHANKER A/L BALAKRISHNAN", visalatchy:"VISALATCHY A/P DIAKARASA", prema:"PREMA A/P SHANNUMUGAM",
+  nevaashini:"NEVAASHINI A/P KRISNA MURTY", shaktiyashini:"SHAKTIYASHINI A/P SEELAN", hema:"HEMA LETCHUMY A/P PADMANABHAN", pathmawathy:"PATHMAWATHY A/P RATNAM",
+  sumathy:"SUMATHY A/P MUNIANDY", yogasvari:"YOGASVARI A/P PALANIAPPAN", donavan:"DONAVAN JUDE A/L CHARLES", sellam:"SELLAM A/P RAMACHANDRAN",
+  manirega:"MANIREGHA A/P SUBRAMANIAM", thamarai:"THAMARAI A/P KALIAPPAN", yamini:"YAMINI A/P THIAGARAJAN", kayalvily:"KAYALVILY A/P THARMALINGAM",
+  sugumaran:"SUGUMARAN A/L ARUCHANAN", yogeswari:"YOGESWARI A/P MUNIANDY", letchumi:"LETCHUMI A/P RAJENDRAN", nirmala:"NIRMALA DEVI A/P MUNIKRISHNAN",
+  ragavi:"RAGAVI A/P CHANDRAN", eswaran:"ESWARAN A/L SELVADURAI", kalaimagal:"KALAIMAGAL A/P SUBRAMANIAM", vasanta:"VASANTAKUMARAN A/L SEKAR",
+  rukumani:"RUKUMANI A/P SHEE RAMAN", veronica:"VERONICA ARULMARY A/P DEVARAJAH", nagamah:"NAGAMAH A/P SUBRAMANIAM", jayanthy:"JAYANTHY A/P MUTHUSAMY",
+  ratnah:"RATNAH A/P ARUMUGAM", arumugam:"ARUMUGAM A/L GOVINDASAMY", mangala:"MANGALA NAYAGI A/P GANESON", anggammah:"ANGGAMMAH A/P SUPRAMANIAM",
+  preyma:"PREYMA A/P PALANISAMY", selvarani:"SELVARANI A/P MANIR", uma:"UMA MAGESWARI A/P SANDRAN", thilagam:"THILAGAM A/P KUPPUSAMY",
+  malarvily:"MALARVILY A/P VIJAYA KUMARAN", suganthi:"SUGANTHI A/P PONNAMBALAM", kogilavani:"KOGILAVANI A/P MARUTHANUTHOO", kavitha:"KAVITHA BAI A/P YELLAPPAN",
+  vithiyah:"VITHIYAH A/P MOHAN", pushpavalli:"PUSHPAVALLI A/P VENGADASALAM", angeline:"ANGELINE A/P EDMAND", agila:"AGILA DEVI A/P RAJAMANIKAM",
+  magesvery:"MAGESVERY A/P RAJAMANIKIAM", gayathry:"GAYATHRY A/P THIRAPATHY", amirthavalli:"AMIRTHAVALLI A/P ELUMALAI", selvanayaki:"SELVANAYAKI A/P PERIAKARUPPAN",
+  asha:"ASHA A/P PRAKASH", jaymalar:"JAYMALAR A/P RENGGASAMY", gomathy:"GOMATHY A/P NALATAMBY", reshmaa:"RESHMAA DEVI A/P SELUAM",
+  shantini:"SHANTINI A/P PURUSHOTAMAN", arulJodhi:"ARUL JODHI A/P MURUGAIAH", rosli:"MOHD ROSLI BIN ISMAIL"
+};
+(function seedRealData(){
+  const N = (...k) => k.map(x => T[x]);
+  const U = (name, coord, ...members) => ({ name, coordinator: T[coord], members: N(...members) });
+  DEFAULT_DATA.school = {
+    name: "SJK(T) RAWANG", code: "ISI KOD SEKOLAH", ppd: "PPD Gombak, Selangor",
+    address: "Jalan Kuala Garing, 48000 Rawang, Selangor", password: "rawang2027",
+    gpk: T.sivagami + " (GURU BESAR)",
+    suKoko: T.prema, suSukan: T.vasanta, suPajsk: T.selvarani + " & " + T.uma, segak: "",
+    teachers: Object.values(T),
+    committee: [
+      { role:"Penasihat (Guru Besar)", teacher:T.sivagami },
+      { role:"Pengerusi (PK Kokurikulum)", teacher:T.shanker },
+      { role:"Naib Pengerusi I (PK Kurikulum)", teacher:T.visalatchy },
+      { role:"Naib Pengerusi II", teacher:"BELUM DILANTIK" },
+      { role:"Setiausaha Kokurikulum", teacher:T.prema },
+      { role:"Penyelaras Badan Beruniform", teacher:T.kalaimagal },
+      { role:"Penyelaras Sukan & Permainan", teacher:T.vasanta },
+      { role:"Penyelaras Kelab & Persatuan", teacher:T.rukumani },
+      { role:"Penyelaras Rumah Sukan", teacher:T.donavan },
+      { role:"Penyelaras PAJSK", teacher:T.selvarani + " & " + T.uma }
+    ]
+  };
+  DEFAULT_DATA.units = {
+    "Badan Beruniform": [
+      U("Unit Pengakap","nevaashini","nevaashini","malarvily","suganthi","arumugam","kayalvily","thamarai","yogasvari","sellam","ratnah","letchumi","kogilavani","selvarani"),
+      U("Unit BSMM (Bulan Sabit Merah)","shaktiyashini","shaktiyashini","veronica","jayanthy","reshmaa","shantini","thilagam","arulJodhi","uma","preyma","manirega","rosli","kalaimagal","gomathy","donavan"),
+      U("Unit Tunas Puteri","hema","hema","angeline","agila","magesvery","gayathry","nagamah","amirthavalli","selvanayaki","yamini","asha","nirmala","jaymalar"),
+      U("Unit TKRS","pathmawathy","pathmawathy","rukumani","mangala","anggammah","kavitha","vasanta","eswaran","sumathy","vithiyah","pushpavalli","sugumaran","ragavi")
+    ],
+    "Kelab & Persatuan": [
+      U("Persatuan Bahasa Tamil","sumathy","sumathy","vasanta","nevaashini","kavitha","letchumi","yogeswari"),
+      U("Persatuan Bahasa Melayu","yogasvari","yogasvari","ratnah","rosli","selvanayaki","uma","vithiyah"),
+      U("Persatuan Bahasa Inggeris","donavan","donavan","shantini","arumugam","amirthavalli","suganthi","preyma"),
+      U("Kelab Seni & Kebudayaan","sellam","sellam","veronica","ragavi","gomathy","reshmaa","gayathry"),
+      U("Kelab Kerjaya","manirega","manirega","angeline","jayanthy","agila","pathmawathy","rukumani"),
+      U("Persatuan STEM (Sains & Matematik)","kayalvily","kayalvily","anggammah","kogilavani","jaymalar","mangala","sugumaran","malarvily"),
+      U("Persatuan Doktor Muda","thamarai","thamarai","magesvery","arulJodhi","nagamah","asha","selvarani"),
+      U("Kelab Pencegah Jenayah","yamini","yamini","thilagam","eswaran","kalaimagal","nirmala","pushpavalli","shaktiyashini")
+    ],
+    "Sukan & Permainan": [
+      U("Bola Sepak","sugumaran","sugumaran","uma","anggammah","jayanthy","donavan","nagamah","thilagam","rukumani","suganthi"),
+      U("Bola Jaring","ragavi","ragavi","veronica","thamarai","reshmaa","mangala","shantini","kavitha","selvanayaki"),
+      U("Olahraga","eswaran","eswaran","gomathy","yogeswari","magesvery","preyma","yogasvari","malarvily","selvarani","vasanta","nevaashini"),
+      U("Catur","yogeswari","yogeswari","kayalvily","vithiyah","yamini","arulJodhi","ratnah","pushpavalli","gayathry"),
+      U("Badminton","letchumi","letchumi","angeline","jaymalar","rosli","sellam","sumathy","pathmawathy","agila","shaktiyashini"),
+      U("Kabadi","nirmala","nirmala","manirega","amirthavalli","kalaimagal","asha","kogilavani","arumugam")
+    ]
+  };
+  DEFAULT_DATA.rumahSukan = [
+    { name:"Rumah Biru", teacher:T.veronica }, { name:"Rumah Kuning", teacher:T.nirmala },
+    { name:"Rumah Hijau", teacher:T.nagamah }, { name:"Rumah Merah", teacher:T.jayanthy }
+  ];
+  DEFAULT_DATA.programs = [
+    { name:"Sukan Tahunan", coordinator: T.vasanta + " & " + T.selvarani },
+    { name:"Hari Sukan Negara", coordinator: T.ratnah },
+    { name:"Merentas Desa", coordinator: T.arumugam },
+    { name:"Hari Guru", coordinator: T.eswaran },
+    { name:"Pertandingan Bulan Kemerdekaan", coordinator: T.veronica },
+    { name:"Karnival Sains / STEM", coordinator: T.anggammah },
+    { name:"Perkhemahan Sekolah", coordinator: T.donavan },
+    { name:"Karnival Kokurikulum", coordinator: T.preyma },
+    { name:"Senthamil Vizha", coordinator: T.thilagam },
+    { name:"Perhimpunan Bulanan Kokurikulum", coordinator: T.kalaimagal, ajk: N("nevaashini","shaktiyashini","hema","pathmawathy") },
+    { name:"PAJSK", coordinator: T.selvarani + " & " + T.uma, ajk: ["Semua Guru Kelas Tahap 2"] },
+    { name:"Pertandingan Tiga Bahasa (MGBT / JPN / PPDG)", coordinator: `${T.mangala} (B. Tamil) • ${T.yogasvari} (B. Melayu) • ${T.shantini} (B. Inggeris)`,
+      ajk: [
+        `Bercerita B. Tamil Tahap 1: ${T.sumathy}`, `Bercerita B. Tamil Tahap 2: ${T.letchumi}`,
+        `Bercerita B. Melayu Tahap 1: ${T.ratnah}`, `Bercerita B. Melayu Tahap 2: ${T.selvanayaki}`,
+        `Bercerita B. Inggeris Tahap 1: ${T.donavan}`, `Bercerita B. Inggeris Tahap 2: ${T.shantini}`,
+        `Prasekolah: ${T.jaymalar} & ${T.gomathy}`, `Deklamasi Sajak Tahap 2: ${T.mangala}`,
+        `Syarahan B. Tamil Tahap 2: ${T.kayalvily}`, `Public Speaking: ${T.suganthi}`, `Syarahan B. Melayu Tahap 2: ${T.selvarani}`,
+        `Kuiz Tahap 1: ${T.veronica}`, `Kuiz Tahap 2: ${T.yamini}`, `Ujian Bertulis 100 Soalan: ${T.uma}`,
+        `Cerpen: ${T.reshmaa}`, `Bicara Berirama: ${T.vithiyah} & ${T.yogasvari}`
+      ] }
+  ];
+  DEFAULT_DATA.announcements = [
+    { id:"ann-1", category:"PK KOKURIKULUM", tag:"Penting", color:"blue", title:"Mesyuarat Jawatankuasa Induk Kokurikulum Bil. 1/2027", desc:"Semua guru penasihat unit diminta mengemas kini senarai ahli, takwim dan perancangan aktiviti unit masing-masing." },
+    { id:"ann-2", category:"SETIAUSAHA KOKURIKULUM", tag:"Minggu Ini", color:"amber", title:"Pendaftaran Murid 1M1S", desc:"Pendaftaran keahlian Badan Beruniform, Kelab & Persatuan serta Sukan & Permainan bagi sesi 2027." },
+    { id:"ann-3", category:"PENYELARAS PAJSK", tag:"Penting", color:"emerald", title:"Pengisian Markah PAJSK", desc:"Semua guru kelas Tahap 2 diminta menyelaraskan rekod PAJSK bersama penyelaras." }
+  ];
+})();
+
+// ===== TAKWIM 2027 RASMI (Surat Siaran KPM Bil. 1 Tahun 2026 — Kumpulan B, Selangor) =====
+(function seedTakwim(){
+  const E = (id,date,end,type,title,badge) => ({ id, date, end, type, title, badge });
+  DEFAULT_DATA.penggal = [
+    ["Penggal 1 (Sesi Persekolahan)", "04/01/2027 – 05/03/2027 & 15/03/2027 – 21/05/2027"],
+    ["Cuti Penggal 1", "06/03/2027 – 14/03/2027"],
+    ["Cuti Pertengahan Tahun", "22/05/2027 – 06/06/2027"],
+    ["Penggal 2 (Sesi Persekolahan)", "07/06/2027 – 27/08/2027 & 06/09/2027 – 03/12/2027"],
+    ["Cuti Penggal 2", "28/08/2027 – 05/09/2027"],
+    ["Cuti Akhir Persekolahan", "04/12/2027 – 31/12/2027"]
+  ];
+  DEFAULT_DATA.docMeta.sessionTitle = "Kumpulan B (Negeri Selangor • Isnin – Jumaat) • Sesi Persekolahan 2027 (4 Januari – 3 Disember 2027)";
+  DEFAULT_DATA.docMeta.footnote = "Sumber: Surat Siaran KPM Bil. 1 Tahun 2026 – Kalendar Akademik Tahun 2027 (Kumpulan B). Cuti tambahan KPM tidak perlu diganti. Hari kelepasan am Negeri Selangor yang lain (cth: Thaipusam, Nuzul Quran, Awal Muharram, Maulidur Rasul) sila tambah mengikut warta kerajaan negeri.";
+  DEFAULT_DATA.takwimEvents = [
+    E("tk-1","2027-01-01",null,"cuti_umum","Tahun Baharu 2027","Cuti Umum"),
+    E("tk-2","2027-01-04",null,"perjumpaan","Hari Pertama Persekolahan Sesi 2027","Sesi Baharu"),
+    E("tk-3","2027-01-06",null,"mesyuarat","Mesyuarat Induk Kokurikulum Bil. 1/2027","Mesyuarat"),
+    E("tk-4","2027-01-13",null,"perjumpaan","Pendaftaran Ahli Unit Beruniform, Kelab & Sukan (1M1S)","KOKO"),
+    E("tk-5","2027-02-05",null,"cuti_sekolah","Cuti Tambahan KPM (Tahun Baharu Cina)","Cuti Tambahan"),
+    E("tk-6","2027-02-06","2027-02-07","cuti_umum","Tahun Baharu Cina","Cuti Umum"),
+    E("tk-7","2027-02-09","2027-02-12","cuti_sekolah","Cuti Tambahan KPM (Tahun Baharu Cina)","Cuti Tambahan"),
+    E("tk-8","2027-03-06","2027-03-14","cuti_sekolah","Cuti Penggal 1 (Hari Raya Puasa 10 & 11 Mac)","Cuti Sekolah"),
+    E("tk-9","2027-04-07",null,"mesyuarat","Mesyuarat Induk Kokurikulum Bil. 2/2027","Mesyuarat"),
+    E("tk-10","2027-04-21",null,"perjumpaan","Ujian Kecergasan SEGAK & BMI Fasa 1","SEGAK"),
+    E("tk-11","2027-05-17",null,"cuti_umum","Hari Raya Korban","Cuti Umum"),
+    E("tk-12","2027-05-18","2027-05-19","cuti_sekolah","Cuti Tambahan KPM (Hari Raya Korban)","Cuti Tambahan"),
+    E("tk-13","2027-05-20",null,"cuti_umum","Hari Wesak","Cuti Umum"),
+    E("tk-14","2027-05-21",null,"cuti_sekolah","Cuti Tambahan KPM (Hari Wesak)","Cuti Tambahan"),
+    E("tk-15","2027-05-22","2027-06-06","cuti_sekolah","Cuti Pertengahan Tahun","Cuti Sekolah"),
+    E("tk-16","2027-07-14",null,"mesyuarat","Mesyuarat Induk Kokurikulum Bil. 3/2027","Mesyuarat"),
+    E("tk-17","2027-08-28","2027-09-05","cuti_sekolah","Cuti Penggal 2 (Hari Kebangsaan 31 Ogos)","Cuti Sekolah"),
+    E("tk-18","2027-09-16",null,"cuti_umum","Hari Malaysia","Cuti Umum"),
+    E("tk-19","2027-10-13",null,"perjumpaan","Ujian SEGAK Fasa 2 & Kemas Kini PAJSK","PAJSK"),
+    E("tk-20","2027-10-27",null,"cuti_sekolah","Cuti Tambahan KPM (Deepavali)","Cuti Tambahan"),
+    E("tk-21","2027-10-28",null,"cuti_umum","Hari Deepavali","Cuti Umum"),
+    E("tk-22","2027-10-29",null,"cuti_sekolah","Cuti Tambahan KPM (Deepavali)","Cuti Tambahan"),
+    E("tk-23","2027-11-10",null,"mesyuarat","Mesyuarat Induk Bil. 4/2027 & Hari Anugerah Kokurikulum","Anugerah"),
+    E("tk-24","2027-12-03",null,"perjumpaan","Hari Akhir Persekolahan Sesi 2027","Tutup Sesi"),
+    E("tk-25","2027-12-04","2027-12-31","cuti_sekolah","Cuti Akhir Persekolahan (Hari Krismas 25 Dis)","Cuti Sekolah")
+  ];
+})();
+
+function deriveRoles(){
+  const s = S(), find = p => { const c = (s.committee||[]).find(x => x.role.toLowerCase().startsWith(p)); return c ? c.teacher : null; };
+  s.suKoko = find('setiausaha') || s.suKoko;
+  s.suSukan = find('penyelaras sukan') || s.suSukan;
+  s.suPajsk = find('penyelaras pajsk') || s.suPajsk;
+}
+
+let appData = loadAppData();
+let isAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+let currentAttendanceDraft = {};
+let oprTempImages = { 1:"", 2:"" };
+let activeDocType = "takwim";
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function loadAppData(){
+  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch(e){ console.error(e); }
+  const c = clone(DEFAULT_DATA);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(c)); } catch(e){}
+  return c;
+}
+function saveAppData(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
+  catch(e){ showToast("Storan penuh. Sila kurangkan saiz gambar.", "error"); }
+  updateCompletionBadges();
+}
+function S(){ return appData.school; }
+
+// ===== KIRAAN KELENGKAPAN =====
+function calculateCompletionPct(){
+  let score = 40;
+  score += Math.min(25, appData.oprReports.length * 5);
+  score += Math.min(15, appData.attendanceRecords.length * 3);
+  if (appData.students.length >= 10) score += 10;
+  if (appData.takwimEvents.length >= 10) score += 5;
+  if (!S().code.includes("ISI") && !S().teachers[0].includes("SILA")) score += 5;
+  return Math.min(100, score);
+}
+function updateCompletionBadges(){
+  const pct = calculateCompletionPct();
+  document.getElementById('sidebar-completion-badge').textContent = pct + '%';
+  document.getElementById('topbar-completion-pct').textContent = pct + '%';
+  const b = document.getElementById('banner-completion-text'); if (b) b.textContent = 'Kelengkapan Fail: ' + pct + '%';
+}
+
+// ===== BRANDING =====
+function applyBranding(){
+  const s = S();
+  document.title = `Portal Rasmi Unit KOKO - ${s.name}`;
+  document.getElementById('sb-school-name').textContent = s.name.toUpperCase();
+  document.querySelectorAll('.sb-school-code').forEach(e => e.textContent = s.code);
+  document.querySelectorAll('.sb-school-upper').forEach(e => e.textContent = s.name.toUpperCase());
+  document.querySelectorAll('.sb-school-name-plain').forEach(e => e.textContent = `${s.name} (${s.code})`);
+  document.getElementById('sb-suko-name').textContent = s.suKoko;
+  document.getElementById('sb-initials').textContent = s.suKoko.replace(/^(EN\.|PN\.|CIK|PUAN|ENCIK|CIKGU)\s+/i,'').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase() || 'SK';
+}
+function committeeList(){ return S().committee || []; }
+function committeeListOld(){
+  const s = S();
+  return [
+    { role:"Setiausaha Unit Kokurikulum", teacher:s.suKoko },
+    { role:"Setiausaha Sukan", teacher:s.suSukan },
+    { role:"Setiausaha PAJSK", teacher:s.suPajsk },
+    { role:"Penyelaras SEGAK", teacher:s.segak },
+    { role:"GPK Kokurikulum", teacher:s.gpk.replace(/^GPK Kokurikulum\s*/i,'') ? s.gpk : s.gpk }
+  ];
+}
+
+// ===== INIT =====
+window.onload = function(){
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('att-date').value = today;
+  document.getElementById('opr-date').value = today;
+  const mOpts = Array.from({length:12},(_,i)=>`<option value="${i+1}">Perjumpaan Ke-${i+1}</option>`).join('');
+  document.getElementById('att-meeting-no').innerHTML = mOpts;
+  document.getElementById('opr-meeting-no').innerHTML = mOpts.replace(/Perjumpaan Ke-/g,'Ke-');
+  document.getElementById('topbar-date-label').textContent = new Date().toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  applyBranding(); updateAdminUI(); updateCompletionBadges(); populateAllDropdowns(); autoFillOPRDetails(); switchTab('dashboard');
+};
+
+function toggleMobileSidebar(show){
+  document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !show);
+  document.getElementById('mobile-sidebar-backdrop').classList.toggle('hidden', !show);
+}
+
+function switchTab(tabKey){
+  document.querySelectorAll('.portal-section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('sec-' + tabKey).classList.remove('hidden');
+  document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
+    const on = btn.dataset.nav === tabKey;
+    ['bg-gold-500','text-slate-950','font-extrabold','shadow-sm'].forEach(c => btn.classList.toggle(c, on));
+    ['text-slate-300','hover:bg-[#183661]','hover:text-white'].forEach(c => btn.classList.toggle(c, !on));
+  });
+  const code = S().code;
+  const meta = {
+    dashboard:["Papan Pemuka Utama",`Ringkasan eksekutif pengurusan Kokurikulum ${S().name} (${code})`],
+    kehadiran:["e-Kehadiran Kokurikulum (1 – 12)","Perekodan kehadiran perjumpaan mingguan unit kokurikulum"],
+    opr:["Laporan Aktiviti (OPR)","Penjanaan dan arkib One Page Report (OPR) rasmi sekolah"],
+    murid:["Murid, Kelas & PAJSK","Pangkalan data keahlian murid, markah PAJSK & SEGAK"],
+    dasar:["Dasar & Takwim KOKO 2027","Ketetapan pengoperasian & jadual program tahunan Kumpulan B"],
+    fail:["Fail KOKO 2027 (A4 / Word)","Pratonton A4, Kalendar 12 Bulan, Cetak & Muat Turun Word"],
+    jawatankuasa:["JK Induk KOKO & Direktori Guru","Carta organisasi induk kokurikulum dan agihan tugas guru"]
+  };
+  document.getElementById('topbar-title').textContent = meta[tabKey][0];
+  document.getElementById('topbar-subtitle').textContent = meta[tabKey][1];
+  if (tabKey==='dashboard') renderDashboard();
+  if (tabKey==='kehadiran'){ populateAttUnits(); renderAttendanceHistory(); }
+  if (tabKey==='opr'){ autoFillOPRDetails(); renderOPRList(); }
+  if (tabKey==='murid') renderStudentsTable();
+  if (tabKey==='dasar') renderDasarAndTakwim();
+  if (tabKey==='fail') { changeActiveDocument(activeDocType); }
+  if (tabKey==='jawatankuasa') renderJawatankuasaAndTeachers();
+  toggleMobileSidebar(false);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function openDocumentDirect(t){ activeDocType = t; document.getElementById('doc-selector').value = t; switchTab('fail'); }
+
+// ===== ADMIN =====
+function openAdminModal(){
+  document.getElementById('admin-password-input').value='';
+  document.getElementById('admin-login-error').classList.add('hidden');
+  document.getElementById('modal-admin-login').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('admin-password-input').focus(),100);
+}
+function toggleAdminFromSidebar(){ isAdmin ? logoutAdmin() : openAdminModal(); }
+function verifyAdminPassword(e){
+  e.preventDefault();
+  const pwd = document.getElementById('admin-password-input').value.trim().toLowerCase();
+  if (pwd === String(S().password).trim().toLowerCase()){
+    isAdmin = true; sessionStorage.setItem(ADMIN_SESSION_KEY,'true');
+    closeModal('modal-admin-login'); updateAdminUI(); refreshAllViews();
+    showToast("Mod Pentadbiran diaktifkan!","success");
+  } else document.getElementById('admin-login-error').classList.remove('hidden');
+}
+function logoutAdmin(){
+  isAdmin = false; sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  updateAdminUI(); refreshAllViews(); showToast("Kembali ke Mod Paparan Guru.","info");
+}
+function updateAdminUI(){
+  const ids = ['btn-dash-add-hebahan','btn-murid-add','btn-dasar-add-takwim','btn-jk-manage-units'];
+  document.getElementById('btn-topbar-admin').classList.toggle('hidden', isAdmin);
+  document.getElementById('btn-topbar-admin-active').classList.toggle('hidden', !isAdmin);
+  document.getElementById('admin-toolbar').classList.toggle('hidden', !isAdmin);
+  ids.forEach(i => document.getElementById(i).classList.toggle('hidden', !isAdmin));
+  const sb = document.getElementById('sidebar-mode-indicator');
+  sb.innerHTML = isAdmin ? `<i class="fa-solid fa-shield-halved text-emerald-400"></i> <span>Mod Pentadbiran Aktif</span>` : `<i class="fa-solid fa-eye text-gold-400"></i> <span>Mod Paparan Guru</span>`;
+}
+function refreshAllViews(){
+  renderDashboard(); renderAttendanceHistory(); renderOPRList(); renderStudentsTable();
+  renderDasarAndTakwim(); renderDocumentA4(); renderJawatankuasaAndTeachers();
+}
+
+// ===== HELPER =====
+function getAllUnitsFlat(){
+  const out=[];
+  ["Badan Beruniform","Kelab & Persatuan","Sukan & Permainan"].forEach(cat => (appData.units[cat]||[]).forEach(u => out.push({category:cat,...u})));
+  return out;
+}
+function findUnitCoordinator(name){
+  const u = getAllUnitsFlat().find(x => x.name === name);
+  return (u && u.coordinator) ? u.coordinator : S().teachers[0];
+}
+function getStudentsByUnit(cat, unit){
+  if (cat==='Badan Beruniform') return appData.students.filter(s=>s.uniform===unit);
+  if (cat==='Kelab & Persatuan') return appData.students.filter(s=>s.club===unit);
+  return appData.students.filter(s=>s.sport===unit);
+}
+const optHTML = (arr, sel) => arr.map(v => `<option value="${escapeHTML(v)}" ${v===sel?'selected':''}>${escapeHTML(v)}</option>`).join('');
+
+// ===== DASHBOARD =====
+function renderDashboard(){
+  document.getElementById('kpi-total-students').textContent = appData.students.length;
+  document.getElementById('kpi-unit-split').textContent = `${appData.units["Badan Beruniform"].length} Beruniform • ${appData.units["Kelab & Persatuan"].length} Kelab • ${appData.units["Sukan & Permainan"].length} Sukan`;
+  document.getElementById('kpi-unit-count').textContent = `${getAllUnitsFlat().length} Unit • ${appData.classes.length} Kelas`;
+
+  let present=0, expected=0;
+  appData.attendanceRecords.forEach(r => { const v=Object.values(r.statuses); expected+=v.length; present+=v.filter(x=>x==='Hadir').length; });
+  const avg = expected>0 ? Math.round(present/expected*100) : 0;
+  document.getElementById('kpi-opr-count').textContent = appData.oprReports.length;
+  document.getElementById('kpi-att-sessions').textContent = `${appData.attendanceRecords.length} sesi direkodkan`;
+  document.getElementById('kpi-att-pct').textContent = `${avg}% Purata Hadir`;
+
+  const tested = appData.students.filter(s => s.segak && !s.segak.startsWith('Tahap 1'));
+  const cergas = appData.students.filter(s => s.segak && s.segak.startsWith('Gred A')).length;
+  document.getElementById('kpi-segak-main').textContent = appData.students.length ? `${cergas} murid Gred A` : 'Belum ada data';
+  document.getElementById('kpi-segak-pct').textContent = appData.students.length ? `${Math.round(tested.length/appData.students.length*100)}% Direkod` : '-';
+  updateCompletionBadges();
+
+  const sc = { blue:{bg:"bg-blue-50/70 border-blue-200",cat:"text-blue-700",tag:"text-blue-600"}, amber:{bg:"bg-amber-50/70 border-amber-200",cat:"text-amber-800",tag:"text-amber-600"}, emerald:{bg:"bg-emerald-50/70 border-emerald-200",cat:"text-emerald-800",tag:"text-emerald-600"} };
+  document.getElementById('dash-hebahan-grid').innerHTML = appData.announcements.map((a,i)=>{
+    const c = sc[a.color] || sc[['blue','amber','emerald'][i%3]];
+    return `<div class="rounded-xl p-3.5 border ${c.bg}">
+      <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-extrabold uppercase tracking-wider ${c.cat}">${escapeHTML(a.category)}</span>
+      <div class="flex items-center gap-1.5"><span class="text-[10px] font-bold ${c.tag}">${escapeHTML(a.tag)}</span>${isAdmin?`<button onclick="deleteAnnouncement('${a.id}')" class="text-rose-500 text-xs"><i class="fa-solid fa-trash"></i></button>`:''}</div></div>
+      <h4 class="font-extrabold text-xs mt-1.5">${escapeHTML(a.title)}</h4><p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${escapeHTML(a.desc)}</p></div>`;
+  }).join('') || '<p class="text-xs text-slate-400">Tiada hebahan.</p>';
+
+  document.getElementById('dash-dasar').innerHTML = appData.dasar.slice(0,4).map((d,i)=>`
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+      <span class="w-5 h-5 rounded-md bg-[#0f2544] text-white font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${i+1}</span>
+      <div><p class="font-extrabold text-xs">${escapeHTML(d[0])}</p><p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">${escapeHTML(d[1])}</p></div></div>`).join('');
+
+  const up = [...appData.takwimEvents].filter(e=>e.type==='mesyuarat'||e.type==='perjumpaan').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+  document.getElementById('dash-takwim-preview').innerHTML = up.map(ev=>`
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0"><span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-[11px] shrink-0">${formatDateMY(ev.date)}</span><p class="font-bold text-xs truncate">${escapeHTML(ev.title)}</p></div>
+      <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-extrabold shrink-0">${escapeHTML(ev.badge||'KOKO')}</span></div>`).join('');
+}
+
+// ===== E-KEHADIRAN =====
+function populateAttUnits(){
+  const cat = document.getElementById('att-category').value;
+  document.getElementById('att-unit').innerHTML = (appData.units[cat]||[]).map(u=>`<option value="${escapeHTML(u.name)}">${escapeHTML(u.name)}</option>`).join('');
+  renderAttendanceList();
+}
+function renderAttendanceList(){
+  const date = document.getElementById('att-date').value;
+  const mNo = document.getElementById('att-meeting-no').value;
+  const cat = document.getElementById('att-category').value;
+  const unit = document.getElementById('att-unit').value;
+  document.getElementById('att-coordinator-label').textContent = findUnitCoordinator(unit);
+  const members = getStudentsByUnit(cat, unit);
+  const existing = appData.attendanceRecords.find(r => r.date===date && r.category===cat && r.unit===unit && String(r.meetingNo)===String(mNo));
+  currentAttendanceDraft = {};
+  members.forEach(m => currentAttendanceDraft[m.id] = (existing && existing.statuses[m.id]) || 'Hadir');
+  const el = document.getElementById('att-student-list');
+  if (!members.length){ el.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">Tiada ahli murid berdaftar dalam unit ini. Tambah murid melalui Mod Pentadbiran.</div>`; updateAttLiveCounter(); return; }
+  el.innerHTML = members.map((s,i)=>`
+    <div class="p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-slate-100 font-extrabold text-[11px] flex items-center justify-center">${i+1}</span>
+        <div><p class="font-bold text-xs">${escapeHTML(s.name)}</p><span class="text-[11px] text-slate-500">${escapeHTML(s.className)}</span></div></div>
+      <div class="flex flex-wrap gap-1.5" id="att-btns-${s.id}">${renderAttButtons(s.id, currentAttendanceDraft[s.id])}</div></div>`).join('');
+  updateAttLiveCounter();
+}
+function renderAttButtons(id, active){
+  return [['Hadir','bg-emerald-600 text-white border-emerald-600'],['Tidak Hadir','bg-rose-600 text-white border-rose-600'],['Bersebab','bg-amber-500 text-white border-amber-500']]
+    .map(([l,c])=>`<button type="button" onclick="toggleAttStatus(${id},'${l}')" class="px-3 py-1 rounded-lg border text-[11px] font-bold ${active===l?c:'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${l}</button>`).join('');
+}
+function toggleAttStatus(id, st){ currentAttendanceDraft[id]=st; document.getElementById('att-btns-'+id).innerHTML = renderAttButtons(id, st); updateAttLiveCounter(); }
+function markAllAttendance(st){ Object.keys(currentAttendanceDraft).forEach(id => { currentAttendanceDraft[id]=st; document.getElementById('att-btns-'+id).innerHTML = renderAttButtons(Number(id), st); }); updateAttLiveCounter(); }
+function updateAttLiveCounter(){
+  const v = Object.values(currentAttendanceDraft), t = v.length, p = v.filter(x=>x==='Hadir').length;
+  document.getElementById('att-live-badge').textContent = `Hadir: ${p} / ${t} (${t?Math.round(p/t*100):0}%)`;
+}
+function saveAttendanceRecord(){
+  const date = document.getElementById('att-date').value, meetingNo = document.getElementById('att-meeting-no').value;
+  const category = document.getElementById('att-category').value, unit = document.getElementById('att-unit').value;
+  if (!date || !Object.keys(currentAttendanceDraft).length){ showToast("Sila pastikan tarikh dan ahli unit sah.","error"); return; }
+  const idx = appData.attendanceRecords.findIndex(r => r.date===date && r.category===category && r.unit===unit && String(r.meetingNo)===String(meetingNo));
+  const rec = { id: idx>=0 ? appData.attendanceRecords[idx].id : `att-${Date.now()}`, date, meetingNo, category, unit, statuses:{...currentAttendanceDraft} };
+  if (idx>=0) appData.attendanceRecords[idx]=rec; else appData.attendanceRecords.unshift(rec);
+  saveAppData(); renderAttendanceHistory(); showToast(`e-Kehadiran ${unit} (Ke-${meetingNo}) disimpan!`,"success");
+}
+function renderAttendanceHistory(){
+  document.getElementById('att-history-count').textContent = `${appData.attendanceRecords.length} Rekod`;
+  document.getElementById('att-history-tbody').innerHTML = appData.attendanceRecords.map(r=>{
+    const v=Object.values(r.statuses), p=v.filter(x=>x==='Hadir').length, pct=v.length?Math.round(p/v.length*100):0;
+    return `<tr><td class="py-2.5 px-3 font-semibold whitespace-nowrap">${formatDateMY(r.date)}</td><td class="py-2.5 px-3 font-bold text-[#0f2544]">Ke-${escapeHTML(r.meetingNo)}</td><td class="py-2.5 px-3 font-bold">${escapeHTML(r.unit)}</td>
+      <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">${p}/${v.length} (${pct}%)</span></td>
+      <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1"><button onclick="loadAttToEditor('${r.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 font-bold">Muat</button>${isAdmin?`<button onclick="deleteAttRecord('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`;
+  }).join('');
+}
+function loadAttToEditor(id){
+  const r = appData.attendanceRecords.find(x=>x.id===id); if(!r) return;
+  document.getElementById('att-date').value=r.date; document.getElementById('att-meeting-no').value=r.meetingNo;
+  document.getElementById('att-category').value=r.category; populateAttUnits();
+  document.getElementById('att-unit').value=r.unit; renderAttendanceList(); showToast("Rekod dimuatkan.","info");
+}
+function deleteAttRecord(id){ if(!isAdmin) return; appData.attendanceRecords = appData.attendanceRecords.filter(x=>x.id!==id); saveAppData(); renderAttendanceHistory(); showToast("Rekod dipadam.","info"); }
+
+// ===== OPR =====
+function autoFillOPRDetails(){
+  const u = document.getElementById('opr-unit').value;
+  document.getElementById('opr-coordinator').value = findUnitCoordinator(u);
+  autoFillOPRAttendanceCount();
+}
+function autoFillOPRAttendanceCount(){
+  const unit = document.getElementById('opr-unit').value, date = document.getElementById('opr-date').value, mNo = document.getElementById('opr-meeting-no').value;
+  const found = appData.attendanceRecords.find(r => r.unit===unit && (r.date===date || String(r.meetingNo)===String(mNo)));
+  const input = document.getElementById('opr-attendance-count');
+  if (found){ const v=Object.values(found.statuses), p=v.filter(x=>x==='Hadir').length; input.value = `${p} / ${v.length} (${v.length?Math.round(p/v.length*100):0}%)`; }
+  else { const u = getAllUnitsFlat().find(x=>x.name===unit); const c = u ? getStudentsByUnit(u.category, unit).length : 0; input.value = `${c} / ${c} (100%)`; }
+}
+function handleOPRImageUpload(e, slot){
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = ev => {
+    const img = new Image();
+    img.onload = () => { // mampat gambar supaya storan tidak penuh
+      const max=800, sc=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=img.width*sc; c.height=img.height*sc;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      oprTempImages[slot]=c.toDataURL('image/jpeg',0.7);
+      document.getElementById('opr-img-preview-'+slot).src=oprTempImages[slot];
+      document.getElementById('opr-img-box-'+slot).classList.remove('hidden');
+    };
+    img.src = ev.target.result;
+  };
+  rd.readAsDataURL(f);
+}
+function removeOPRImage(slot){ oprTempImages[slot]=""; document.getElementById('opr-img-input-'+slot).value=""; document.getElementById('opr-img-box-'+slot).classList.add('hidden'); }
+function submitOPR(e){
+  e.preventDefault();
+  const g = id => document.getElementById(id).value.trim();
+  appData.oprReports.unshift({ id:`opr-${Date.now()}`, unit:g('opr-unit'), coordinator:g('opr-coordinator'), date:g('opr-date'), meetingNo:g('opr-meeting-no'),
+    attendanceCount:g('opr-attendance-count'), time:g('opr-time'), venue:g('opr-venue'), title:g('opr-title'), objective:g('opr-objective'),
+    summary:g('opr-summary'), civic:g('opr-civic'), reflection:g('opr-reflection'), image1:oprTempImages[1], image2:oprTempImages[2] });
+  saveAppData();
+  document.getElementById('opr-form').reset();
+  document.getElementById('opr-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('opr-time').value = "2.00 petang – 4.00 petang";
+  removeOPRImage(1); removeOPRImage(2); autoFillOPRDetails(); renderOPRList();
+  showToast("Laporan OPR berjaya disimpan!","success");
+}
+function renderOPRList(){
+  const f = document.getElementById('opr-filter-unit').value;
+  const list = f==='SEMUA' ? appData.oprReports : appData.oprReports.filter(o=>o.unit===f);
+  document.getElementById('opr-cards-list').innerHTML = list.map(o=>`
+    <div class="bg-white rounded-2xl p-4 border border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+        <div class="flex flex-wrap items-center gap-1.5"><span class="px-2.5 py-0.5 rounded-full bg-[#0f2544] text-white text-[11px] font-bold">${escapeHTML(o.unit)}</span><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">Ke-${escapeHTML(o.meetingNo)}</span><span class="text-[11px] text-slate-500 font-semibold">${formatDateMY(o.date)}</span></div>
+        <div class="flex items-center gap-1.5"><button onclick="openOPRModal('${o.id}')" class="px-3 py-1 rounded-xl bg-amber-600 text-white text-[11px] font-bold"><i class="fa-solid fa-print mr-1"></i> Pratonton OPR</button>${isAdmin?`<button onclick="deleteOPR('${o.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>`:''}</div></div>
+      <h4 class="font-extrabold text-sm mt-2.5">${escapeHTML(o.title)}</h4><p class="text-[11px] text-slate-600 mt-1">${escapeHTML(o.summary)}</p>
+      <p class="text-[11px] font-bold text-[#0f2544] mt-2">Penyelaras: ${escapeHTML(o.coordinator)} • Hadir: ${escapeHTML(o.attendanceCount)}</p></div>`).join('')
+    || '<div class="bg-white rounded-2xl p-6 border border-slate-200 text-center text-xs text-slate-400">Belum ada laporan OPR.</div>';
+}
+function openOPRModal(id){
+  const o = appData.oprReports.find(x=>x.id===id); if(!o) return;
+  const s = S();
+  const td = (l,v,span) => `<td class="border border-slate-400 bg-slate-100 font-bold p-2">${l}</td><td ${span?`colspan="3"`:''} class="border border-slate-400 p-2">${v}</td>`;
+  document.getElementById('opr-modal-sheet').innerHTML = `
+    <div class="text-center border-b-2 border-[#0f2544] pb-3">
+      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Kementerian Pendidikan Malaysia • ${escapeHTML(s.ppd)}</p>
+      <h2 class="text-base sm:text-lg font-black text-[#0f2544]">${escapeHTML(s.name.toUpperCase())} (${escapeHTML(s.code)})</h2>
+      <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-gold-400 text-slate-950 font-extrabold text-[11px]">ONE PAGE REPORT (OPR) AKTIVITI KOKURIKULUM</span></div>
+    <table class="w-full text-xs border-collapse border border-slate-400 mt-3">
+      <tr>${td('UNIT',`<b>${escapeHTML(o.unit)}</b>`)}${td('PERJUMPAAN',`Perjumpaan Ke-${escapeHTML(o.meetingNo)}`)}</tr>
+      <tr>${td('TARIKH &amp; MASA',`${formatDateMY(o.date)} (${escapeHTML(o.time)})`)}${td('KEHADIRAN',`<b>${escapeHTML(o.attendanceCount)}</b>`)}</tr>
+      <tr>${td('TEMPAT',escapeHTML(o.venue),1)}</tr>
+      <tr>${td('TAJUK AKTIVITI',`<b>${escapeHTML(o.title)}</b>`,1)}</tr>
+      <tr>${td('OBJEKTIF',escapeHTML(o.objective),1)}</tr>
+      <tr>${td('RINGKASAN',escapeHTML(o.summary),1)}</tr>
+      <tr>${td('NILAI SIVIK / KBAT',escapeHTML(o.civic))}${td('REFLEKSI',escapeHTML(o.reflection))}</tr>
+    </table>
+    <div class="grid grid-cols-2 gap-3 mt-3">
+      ${[o.image1,o.image2].map((im,i)=>`<div class="border border-slate-300 rounded-xl overflow-hidden h-36 flex items-center justify-center bg-slate-50">${im?`<img src="${im}" class="w-full h-full object-cover" />`:`<span class="text-[11px] text-slate-400">Gambar Aktiviti ${i+1}</span>`}</div>`).join('')}
+    </div>
+    <div class="grid grid-cols-3 gap-4 mt-5 text-[11px]">
+      ${[['Disediakan oleh:',o.coordinator,'Penyelaras Unit'],['Disemak oleh:',s.suKoko,'Setiausaha Kokurikulum'],['Disahkan oleh:',s.gpk,s.name]].map(x=>`<div><p class="text-slate-500">${x[0]}</p><div class="h-9 border-b border-slate-400 mt-3"></div><p class="font-extrabold mt-1">${escapeHTML(x[1])}</p><p class="text-slate-500">${escapeHTML(x[2])}</p></div>`).join('')}
+    </div>`;
+  document.getElementById('modal-opr-view').classList.remove('hidden');
+}
+function printOPRFromModal(){
+  const t = document.getElementById('a4-print-target'), prev = t.innerHTML;
+  t.innerHTML = document.getElementById('opr-modal-sheet').innerHTML;
+  window.print(); t.innerHTML = prev;
+}
+function deleteOPR(id){ if(!isAdmin) return; appData.oprReports = appData.oprReports.filter(o=>o.id!==id); saveAppData(); renderOPRList(); showToast("Laporan dipadam.","info"); }
+
+// ===== MURID =====
+function populateAllDropdowns(){
+  const units = getAllUnitsFlat();
+  document.getElementById('opr-unit').innerHTML = units.map(u=>`<option value="${escapeHTML(u.name)}">${escapeHTML(u.name)}</option>`).join('');
+  document.getElementById('opr-coordinator').innerHTML = optHTML(S().teachers);
+  document.getElementById('opr-filter-unit').innerHTML = `<option value="SEMUA">Semua Unit</option>` + units.map(u=>`<option value="${escapeHTML(u.name)}">${escapeHTML(u.name)}</option>`).join('');
+  document.getElementById('student-class-filter').innerHTML = `<option value="SEMUA">Semua ${appData.classes.length} Kelas</option>` + optHTML(appData.classes);
+  document.getElementById('student-unit-filter').innerHTML = `<option value="SEMUA">Semua ${units.length} Unit</option>` + units.map(u=>`<option value="${escapeHTML(u.name)}">${escapeHTML(u.name)}</option>`).join('');
+  document.getElementById('stu-class').innerHTML = optHTML(appData.classes);
+  const names = c => (appData.units[c]||[]).map(u=>u.name);
+  document.getElementById('stu-uniform').innerHTML = optHTML(names("Badan Beruniform"));
+  document.getElementById('stu-club').innerHTML = optHTML(names("Kelab & Persatuan"));
+  document.getElementById('stu-sport').innerHTML = optHTML(names("Sukan & Permainan"));
+}
+function renderStudentsTable(){
+  const q = (document.getElementById('student-search-input').value||'').trim().toLowerCase();
+  const cls = document.getElementById('student-class-filter').value, unit = document.getElementById('student-unit-filter').value;
+  const list = appData.students.filter(s =>
+    (!q || s.name.toLowerCase().includes(q) || s.className.toLowerCase().includes(q) || (s.achievement||'').toLowerCase().includes(q)) &&
+    (cls==='SEMUA' || s.className===cls) && (unit==='SEMUA' || [s.uniform,s.club,s.sport].includes(unit)));
+  const tb = document.getElementById('students-tbody');
+  if (!list.length){ tb.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">Tiada rekod murid. ${isAdmin?'Klik "Tambah Murid" untuk mula.':'Log masuk Mod Pentadbiran untuk menambah murid.'}</td></tr>`; return; }
+  tb.innerHTML = list.map((s,i)=>`<tr class="hover:bg-slate-50">
+    <td class="py-2.5 px-3 font-bold text-slate-400">${i+1}</td>
+    <td class="py-2.5 px-3"><p class="font-extrabold">${escapeHTML(s.name)}</p><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800">${escapeHTML(s.className)}</span></td>
+    <td class="py-2.5 px-3">${escapeHTML(s.uniform)}</td><td class="py-2.5 px-3">${escapeHTML(s.club)}</td><td class="py-2.5 px-3">${escapeHTML(s.sport)}</td>
+    <td class="py-2.5 px-3"><p class="font-bold text-[#0f2544]">${escapeHTML(s.pajsk||'-')}</p><p class="text-[10px] text-slate-500">${escapeHTML(s.segak||'-')}</p></td>
+    <td class="py-2.5 px-3">${s.achievement?`<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">${escapeHTML(s.level||'Sekolah')}</span><p class="mt-0.5">${escapeHTML(s.achievement)}</p>`:'<span class="text-slate-400">-</span>'}</td>
+    <td class="py-2.5 px-3 text-right whitespace-nowrap">${isAdmin?`<button onclick="openStudentModal(${s.id})" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 mr-1"><i class="fa-solid fa-pen"></i></button><button onclick="deleteStudent(${s.id})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700"><i class="fa-solid fa-trash"></i></button>`:'<span class="text-slate-400">Lihat</span>'}</td></tr>`).join('');
+}
+
+// ===== DASAR & TAKWIM =====
+function renderDasarAndTakwim(){
+  document.getElementById('dasar-list').innerHTML = appData.dasar.map((d,i)=>`<div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><p class="font-extrabold">${i+1}. ${escapeHTML(d[0])}</p><p class="text-slate-600 mt-1 leading-relaxed">${escapeHTML(d[1])}</p></div>`).join('');
+  const sorted = [...appData.takwimEvents].sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('dasar-full-takwim-list').innerHTML = sorted.map(ev=>{
+    const bs = ev.type==='mesyuarat'?'bg-blue-50 text-blue-700 border-blue-200': ev.type==='perjumpaan'?'bg-emerald-50 text-emerald-700 border-emerald-200': ev.type==='cuti_umum'?'bg-rose-50 text-rose-700 border-rose-200':'bg-amber-50 text-amber-800 border-amber-200';
+    return `<div class="py-2.5 flex items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2.5 min-w-0"><span class="px-2 py-1 rounded-lg bg-slate-100 font-extrabold text-[11px] shrink-0">${fmtRange(ev)}</span><p class="font-bold truncate">${escapeHTML(ev.title)}</p></div>
+      <div class="flex items-center gap-1.5 shrink-0"><span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${bs}">${escapeHTML(ev.badge||'KOKO')}</span>${isAdmin?`<button onclick="deleteTakwimEvent('${ev.id}')" class="text-rose-500 px-1"><i class="fa-solid fa-trash"></i></button>`:''}</div></div>`;
+  }).join('');
+}
+
+// ===== FAIL A4 =====
+function changeActiveDocument(t){
+  activeDocType = t; document.getElementById('doc-selector').value = t;
+  const subs = { takwim:"Kalendar 12 bulan Kumpulan B beserta senarai mesyuarat induk & program", kulit:"Kulit Fail Induk Pengurusan Kokurikulum", carta:"Carta Organisasi Jawatankuasa Induk & Agihan Penyelaras Unit", buku:"Buku pengurusan lengkap 9 bab + lampiran: DRAF UNTUK PENGESAHAN SEKOLAH", penuh:"Gabungan lengkap Kulit Fail, Carta Organisasi, Takwim 12 Bulan & Jadual Program" };
+  document.getElementById('doc-subtitle').textContent = subs[t];
+  renderDocumentA4();
+}
+function toggleDocumentEditMode(){
+  const ed = document.getElementById('doc-inline-editor');
+  if (ed.classList.contains('hidden')){
+    document.getElementById('edit-doc-session').value = appData.docMeta.sessionTitle;
+    document.getElementById('edit-doc-gpk').value = S().gpk;
+    document.getElementById('edit-doc-footnote').value = appData.docMeta.footnote;
+    ed.classList.remove('hidden'); document.getElementById('btn-edit-doc-label').textContent = "Tutup Editor";
+  } else { ed.classList.add('hidden'); document.getElementById('btn-edit-doc-label').textContent = "Sunting Teks"; }
+}
+function saveDocumentCustomNotes(){
+  appData.docMeta.sessionTitle = document.getElementById('edit-doc-session').value.trim();
+  S().gpk = document.getElementById('edit-doc-gpk').value.trim();
+  appData.docMeta.footnote = document.getElementById('edit-doc-footnote').value.trim();
+  saveAppData(); toggleDocumentEditMode(); renderDocumentA4(); showToast("Teks dokumen dikemas kini!","success");
+}
+function buildKulitFailHTML(){
+  const s = S();
+  return `<div class="border-4 border-double border-[#0f2544] rounded-2xl p-6 sm:p-10 text-center my-2 bg-slate-50/40">
+    <div class="w-16 h-16 rounded-2xl bg-[#0f2544] text-gold-400 flex items-center justify-center text-3xl mx-auto"><i class="fa-solid fa-shield-halved"></i></div>
+    <p class="text-xs font-extrabold uppercase tracking-widest text-slate-500 mt-4">KEMENTERIAN PENDIDIKAN MALAYSIA • ${escapeHTML(s.ppd.toUpperCase())}</p>
+    <h1 class="text-xl sm:text-2xl font-black text-[#0f2544] mt-1">${escapeHTML(s.name.toUpperCase())}</h1>
+    <p class="text-sm font-extrabold text-amber-700 mt-0.5">KOD SEKOLAH: ${escapeHTML(s.code)}</p>
+    <p class="text-xs text-slate-600 mt-0.5">${escapeHTML((s.address||'').toUpperCase())}</p>
+    <div class="my-8 py-5 px-4 bg-[#0f2544] text-white rounded-2xl"><p class="text-xs font-bold text-gold-400 uppercase tracking-widest">SISTEM PENGURUSAN FAIL DIGITAL</p>
+      <h2 class="text-xl sm:text-2xl font-black mt-1">FAIL INDUK PENGURUSAN KOKURIKULUM</h2>
+      <p class="text-xs sm:text-sm text-blue-100 mt-1">SESI PERSEKOLAHAN ${appData.takwimYear} (KUMPULAN B • NEGERI SELANGOR)</p></div>
+    <div class="max-w-md mx-auto text-left text-xs space-y-2 border border-slate-300 rounded-xl p-4 bg-white">
+      <div class="flex justify-between border-b border-slate-100 pb-1.5"><span class="text-slate-500 font-semibold">No. Rujukan Fail:</span><span class="font-extrabold">${escapeHTML(s.code)}/600-3/1/1</span></div>
+      <div class="flex justify-between border-b border-slate-100 pb-1.5"><span class="text-slate-500 font-semibold">Setiausaha Kokurikulum:</span><span class="font-extrabold">${escapeHTML(s.suKoko)}</span></div>
+      <div class="flex justify-between border-b border-slate-100 pb-1.5"><span class="text-slate-500 font-semibold">Penyelaras Sukan:</span><span class="font-extrabold">${escapeHTML(s.suSukan)}</span></div>
+      <div class="flex justify-between"><span class="text-slate-500 font-semibold">Penyelaras PAJSK:</span><span class="font-extrabold">${escapeHTML(s.suPajsk)}</span></div></div></div>`;
+}
+function build12MonthCalendarHTML(year){
+  const names = ["JANUARI","FEBRUARI","MAC","APRIL","MEI","JUN","JULAI","OGOS","SEPTEMBER","OKTOBER","NOVEMBER","DISEMBER"];
+  const hdr = ["I","S","R","K","J","S","A"], map = {};
+  appData.takwimEvents.forEach(ev => { let d=new Date(ev.date+'T00:00:00Z'); const e=new Date((ev.end||ev.date)+'T00:00:00Z'); while(d<=e){ const iso=d.toISOString().slice(0,10); if(iso.startsWith(String(year))) map[iso]=ev.type; d=new Date(d.getTime()+86400000); } });
+  let html = '';
+  for (let m=0;m<12;m++){
+    const off = (new Date(year,m,1).getDay()+6)%7, dim = new Date(year,m+1,0).getDate();
+    let cells = '<div class="h-4 sm:h-5"></div>'.repeat(off);
+    for (let d=1; d<=dim; d++){
+      const iso = `${year}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`, col=(off+d-1)%7, t=map[iso];
+      let cls="text-slate-700";
+      if (t==='mesyuarat') cls="bg-[#0f2544] text-white font-extrabold rounded";
+      else if (t==='perjumpaan') cls="bg-emerald-600 text-white font-extrabold rounded";
+      else if (t==='cuti_umum') cls="bg-rose-200 text-rose-950 font-extrabold rounded";
+      else if (t==='cuti_sekolah') cls="bg-amber-100 text-amber-950 font-bold rounded";
+      else if (col>=5) cls="bg-slate-100 text-slate-400 rounded";
+      cells += `<div class="h-4 sm:h-5 flex items-center justify-center text-[9px] sm:text-[10px] ${cls}">${d}</div>`;
+    }
+    html += `<div class="border border-slate-200 rounded-lg overflow-hidden bg-white"><div class="bg-[#0f2544] text-white text-center font-extrabold text-[9px] sm:text-[10px] py-1 tracking-wider">${names[m]}</div>
+      <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-center font-bold text-[8px] sm:text-[9px] text-slate-500 py-0.5">${hdr.map((h,i)=>`<span class="${i>=5?'text-slate-400':''}">${h}</span>`).join('')}</div>
+      <div class="grid grid-cols-7 gap-0.5 p-1">${cells}</div></div>`;
+  }
+  return `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3">${html}</div>
+    <div class="mt-3 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[9px] sm:text-[10px] font-bold text-slate-700">
+      <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-[#0f2544] inline-block"></span> Mesyuarat Induk</span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-emerald-600 inline-block"></span> Program / Perjumpaan</span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-amber-100 border border-amber-300 inline-block"></span> Cuti Persekolahan</span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-rose-200 inline-block"></span> Cuti Umum</span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-slate-200 inline-block"></span> Hujung Minggu</span></div>
+    <p class="text-[9px] text-slate-500 text-center mt-1.5">${escapeHTML(appData.docMeta.footnote)}</p>`;
+}
+function buildMesyuaratTableHTML(){
+  const th='border border-slate-300 p-1.5';
+  const pg = `<div class="mt-4"><h4 class="text-center font-extrabold text-xs uppercase text-[#0f2544] mb-2">PENGGAL &amp; CUTI PERSEKOLAHAN ${appData.takwimYear} (KUMPULAN B)</h4><table class="w-full text-[10px] sm:text-xs border-collapse border border-slate-300"><tbody>${(appData.penggal||[]).map(r=>`<tr><td class="${th} font-bold w-2/5 bg-slate-50">${escapeHTML(r[0])}</td><td class="${th}">${escapeHTML(r[1])}</td></tr>`).join('')}</tbody></table></div>`;
+  return pg + buildMesyuaratTableBase();
+}
+function buildMesyuaratTableBase(){
+  const list = [...appData.takwimEvents].filter(e=>e.type==='mesyuarat'||e.type==='perjumpaan').sort((a,b)=>a.date.localeCompare(b.date));
+  return `<div class="mt-4"><h4 class="text-center font-extrabold text-xs uppercase text-[#0f2544] mb-2">JADUAL MESYUARAT &amp; AKTIVITI UTAMA KOKURIKULUM ${appData.takwimYear}</h4>
+    <table class="w-full text-[10px] sm:text-xs border-collapse border border-slate-300"><thead><tr class="bg-[#0f2544] text-white"><th class="border border-slate-300 p-1.5 w-10">Bil</th><th class="border border-slate-300 p-1.5 w-28">Tarikh</th><th class="border border-slate-300 p-1.5 w-28">Kategori</th><th class="border border-slate-300 p-1.5">Perkara / Aktiviti</th></tr></thead><tbody>
+    ${list.map((ev,i)=>`<tr class="${i%2?'bg-slate-50':'bg-white'}"><td class="border border-slate-300 p-1.5 text-center font-bold">${i+1}</td><td class="border border-slate-300 p-1.5 font-bold whitespace-nowrap">${formatDateMY(ev.date)}</td><td class="border border-slate-300 p-1.5 font-semibold">${escapeHTML(ev.badge||'KOKO')}</td><td class="border border-slate-300 p-1.5">${escapeHTML(ev.title)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function buildCartaAgihanHTML(){
+  const th = 'border border-slate-300 p-1.5', hd = c => `bg-[#0f2544] text-white`;
+  const rumah = `<div class="mt-4"><h4 class="text-center font-extrabold text-xs uppercase text-[#0f2544] mb-2">GURU RUMAH SUKAN</h4><table class="w-full text-[10px] sm:text-xs border-collapse border border-slate-300"><tbody>${(appData.rumahSukan||[]).map(r=>`<tr><td class="${th} font-bold w-1/3">${escapeHTML(r.name)}</td><td class="${th}">${escapeHTML(r.teacher)}</td></tr>`).join('')}</tbody></table></div>`;
+  const prog = `<div class="mt-4"><h4 class="text-center font-extrabold text-xs uppercase text-[#0f2544] mb-2">PENYELARAS PROGRAM-PROGRAM KHAS KOKURIKULUM ${appData.takwimYear}</h4><table class="w-full text-[10px] sm:text-xs border-collapse border border-slate-300"><thead><tr class="bg-emerald-700 text-white"><th class="${th} w-10">Bil</th><th class="${th}">Program</th><th class="${th}">Penyelaras</th></tr></thead><tbody>${(appData.programs||[]).map((p,i)=>`<tr><td class="${th} text-center font-bold">${i+1}</td><td class="${th} font-bold">${escapeHTML(p.name)}</td><td class="${th}">${escapeHTML(p.coordinator)}</td></tr>`).join('')}</tbody></table></div>`;
+  const mem = `<div class="mt-4"><h4 class="text-center font-extrabold text-xs uppercase text-[#0f2544] mb-2">SENARAI AJK SETIAP UNIT</h4><table class="w-full text-[10px] sm:text-xs border-collapse border border-slate-300"><thead><tr class="bg-[#0f2544] text-white"><th class="${th} w-1/4">Unit</th><th class="${th}">Guru Penasihat (K) &amp; AJK</th></tr></thead><tbody>${getAllUnitsFlat().map(u=>`<tr><td class="${th} font-bold">${escapeHTML(u.name)}</td><td class="${th}"><b>${escapeHTML(u.coordinator||'-')} (K)</b>${(u.members||[]).filter(m=>m!==u.coordinator).length?'; '+(u.members||[]).filter(m=>m!==u.coordinator).map(escapeHTML).join('; '):''}</td></tr>`).join('')}</tbody></table></div>`;
+  return buildCartaAgihanBase() + rumah + prog + mem;
+}
+function buildCartaAgihanBase(){
+  const units = getAllUnitsFlat();
+  return `<div class="mt-4 space-y-4"><div><h4 class="text-center font-extrabold text-xs uppercase text-[#0f2544] mb-2">JAWATANKUASA INDUK KOKURIKULUM ${escapeHTML(S().name.toUpperCase())} (${escapeHTML(S().code)})</h4>
+    <table class="w-full text-[10px] sm:text-xs border-collapse border border-slate-300"><thead><tr class="bg-[#0f2544] text-white"><th class="border border-slate-300 p-1.5 w-10">Bil</th><th class="border border-slate-300 p-1.5">Jawatan</th><th class="border border-slate-300 p-1.5">Nama Guru</th></tr></thead><tbody>
+    ${committeeList().map((c,i)=>`<tr><td class="border border-slate-300 p-1.5 text-center font-bold">${i+1}</td><td class="border border-slate-300 p-1.5 font-bold">${escapeHTML(c.role)}</td><td class="border border-slate-300 p-1.5 font-extrabold text-[#0f2544]">${escapeHTML(c.teacher)}</td></tr>`).join('')}</tbody></table></div>
+    <div><h4 class="text-center font-extrabold text-xs uppercase text-[#0f2544] mb-2">SENARAI PENYELARAS ${units.length} UNIT KOKURIKULUM</h4>
+    <table class="w-full text-[10px] sm:text-xs border-collapse border border-slate-300"><thead><tr class="bg-amber-600 text-white"><th class="border border-slate-300 p-1.5 w-10">Bil</th><th class="border border-slate-300 p-1.5">Bidang</th><th class="border border-slate-300 p-1.5">Unit</th><th class="border border-slate-300 p-1.5">Guru Penyelaras</th></tr></thead><tbody>
+    ${units.map((u,i)=>`<tr><td class="border border-slate-300 p-1.5 text-center font-bold">${i+1}</td><td class="border border-slate-300 p-1.5">${escapeHTML(u.category)}</td><td class="border border-slate-300 p-1.5 font-bold">${escapeHTML(u.name)}</td><td class="border border-slate-300 p-1.5 font-bold text-[#0f2544]">${escapeHTML(u.coordinator||S().teachers[0])}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function renderDocumentA4(){
+  const s = S(), y = appData.takwimYear;
+  const titles = { takwim:`TAKWIM KOKURIKULUM ${y}`, kulit:`KULIT FAIL INDUK KOKURIKULUM ${y}`, carta:`CARTA ORGANISASI & AGIHAN TUGAS KOKURIKULUM`, buku:`BUKU PENGURUSAN KOKURIKULUM ${y}`, penuh:`FAIL INDUK PENGURUSAN KOKURIKULUM (FAIL PENUH ${y})` };
+  const header = `<div class="text-center border-b-2 border-[#0f2544] pb-2"><p class="text-[10px] font-bold uppercase tracking-widest text-slate-500">UNIT KOKURIKULUM • ${escapeHTML(s.name.toUpperCase())} (${escapeHTML(s.code)})</p>
+    <h2 class="text-sm sm:text-lg font-black text-[#0f2544] uppercase mt-0.5">${titles[activeDocType]}</h2><p class="text-[10px] sm:text-xs font-semibold text-slate-600 mt-0.5">${escapeHTML(appData.docMeta.sessionTitle)}</p></div>`;
+  const sig = `<div class="grid grid-cols-2 gap-8 mt-6 pt-3 border-t border-slate-200 text-[11px]">
+    <div><p class="text-slate-500">Disediakan oleh:</p><div class="h-8 border-b border-slate-400 mt-3 w-4/5"></div><p class="font-extrabold mt-1 text-[#0f2544]">${escapeHTML(s.suKoko)}</p><p class="text-slate-600">Setiausaha Unit Kokurikulum, ${escapeHTML(s.name)}</p></div>
+    <div><p class="text-slate-500">Disahkan oleh:</p><div class="h-8 border-b border-slate-400 mt-3 w-4/5"></div><p class="font-extrabold mt-1 text-[#0f2544]">${escapeHTML(s.gpk)}</p><p class="text-slate-600">${escapeHTML(s.name)} (${escapeHTML(s.code)})</p></div></div>`;
+  let body = activeDocType==='buku' ? buildBukuHTML() : activeDocType==='takwim' ? build12MonthCalendarHTML(y)+buildMesyuaratTableHTML()
+    : activeDocType==='kulit' ? buildKulitFailHTML()
+    : activeDocType==='carta' ? buildCartaAgihanHTML()
+    : buildKulitFailHTML()+buildCartaAgihanHTML()+build12MonthCalendarHTML(y)+buildMesyuaratTableHTML();
+  document.getElementById('a4-print-target').innerHTML = activeDocType==='buku' ? body : header + body + sig;
+}
+// ===== BUKU PENGURUSAN KOKURIKULUM 2027 (DRAF) =====
+const PD = `<span style="background:#fde047;color:#713f12;font-weight:bold;padding:0 4px;border-radius:3px;font-size:9px">PERLU DIISI</span>`;
+const CAD = `<span style="background:#99f6e4;color:#134e4a;font-weight:bold;padding:0 4px;border-radius:3px;font-size:9px">CADANGAN UNTUK PENGESAHAN SEKOLAH</span>`;
+const KPM_OFFICIAL_IDS = ['tk-2','tk-5','tk-6','tk-7','tk-8','tk-11','tk-12','tk-13','tk-14','tk-15','tk-17','tk-20','tk-21','tk-22','tk-24','tk-25'];
+function buildBukuHTML(){
+  const s = S(), y = appData.takwimYear, units = getAllUnitsFlat();
+  const TH = 'border:1px solid #94a3b8;padding:5px;', HD = 'background:#0f2544;color:#fff;';
+  const brk = 'page-break-before:always;';
+  const tbl = (head, rows, hdBg) => `<table style="width:100%;border-collapse:collapse;font-size:10px;margin-top:6px"><thead><tr>${head.map(c=>`<th style="${TH}${hdBg||HD}text-align:left">${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr style="${i%2?'background:#f8fafc':''}">${r.map(c=>`<td style="${TH}vertical-align:top">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const bab = (no, title) => `<div style="${brk}margin-top:0"><div style="border-left:6px solid #eab308;background:#e6f4f4;padding:8px 12px;margin-bottom:8px"><p style="font-size:10px;font-weight:bold;color:#0f766e;margin:0;letter-spacing:1px">BAB ${no}</p><h3 style="font-size:15px;font-weight:900;color:#0f2544;margin:2px 0 0">${title}</h3></div>`;
+  const sub = t => `<h4 style="font-size:12px;font-weight:800;color:#0f766e;margin:12px 0 4px;border-bottom:1px solid #99f6e4;padding-bottom:2px">${t}</h4>`;
+  const p = t => `<p style="font-size:10.5px;line-height:1.55;margin:4px 0;text-align:justify">${t}</p>`;
+  const off = id => KPM_OFFICIAL_IDS.includes(id);
+  const bab4 = ["Pengurusan Pentadbiran","Sumber Manusia","Kewangan","Aset & Stor","Mesyuarat","Rekod & Fail","Komunikasi Rasmi"];
+
+  const babList = [
+    ["1","Maklumat Am & Profil Sekolah"],["2","Data Asas Guru, AKP, Murid & Kemudahan"],["3","Carta Organisasi & Struktur Kepimpinan"],
+    ["4","Pengurusan Pentadbiran, Kurikulum, HEM & Pendidikan Digital"],["5","Pengurusan Kokurikulum"],["6","Jawatankuasa, Keanggotaan & Program Khas"],
+    ["7","Pelan Strategik, Taktikal, Operasi & Pengurusan Risiko"],["8","Petunjuk Prestasi Utama (KPI)"],["9",`Takwim Tahunan ${y}`],
+    ["L","Lampiran: Borang, Senarai Semak, Direktori & Templat"],["P","Senarai PERLU DIISI & Perkara Pengesahan Pentadbir"],["R","Rujukan"]
+  ];
+
+  const cover = `<div style="border:4px double #0f2544;padding:36px 20px;text-align:center;background:linear-gradient(180deg,#f8fafc,#e6f4f4)">
+    <div style="width:70px;height:70px;background:#0f2544;color:#facc15;border-radius:16px;margin:0 auto;line-height:70px;font-size:30px">★</div>
+    <p style="font-size:11px;font-weight:bold;letter-spacing:2px;color:#475569;margin:14px 0 2px">KEMENTERIAN PENDIDIKAN MALAYSIA • ${escapeHTML(s.ppd.toUpperCase())}</p>
+    <h1 style="font-size:26px;font-weight:900;color:#0f2544;margin:4px 0">${escapeHTML(s.name.toUpperCase())}</h1>
+    <p style="font-size:12px;font-weight:bold;color:#b45309;margin:0">KOD SEKOLAH: ${s.code.includes('ISI')?PD:escapeHTML(s.code)}</p>
+    <p style="font-size:11px;color:#475569;margin:2px 0 24px">${escapeHTML((s.address||'').toUpperCase())}</p>
+    <div style="background:#0f2544;color:#fff;padding:22px 14px;border-radius:14px;border-bottom:5px solid #eab308">
+      <p style="font-size:11px;color:#facc15;font-weight:bold;letter-spacing:3px;margin:0">BUKU PENGURUSAN</p>
+      <h2 style="font-size:24px;font-weight:900;margin:6px 0">KOKURIKULUM ${y}</h2>
+      <p style="font-size:11px;color:#99f6e4;margin:0">Kumpulan B • Negeri Selangor • Sesi 4 Januari – 3 Disember ${y}</p></div>
+    <p style="margin-top:22px;display:inline-block;border:2px solid #dc2626;color:#dc2626;font-weight:900;font-size:12px;padding:6px 14px">DRAF UNTUK PENGESAHAN SEKOLAH</p>
+    <p style="font-size:10px;color:#64748b;margin-top:14px">Lencana sekolah: ${PD} (letakkan lencana rasmi sekolah di sini; tidak direka semula)</p></div>`;
+
+  const penerbitan = `${sub('Maklumat Penerbitan')}${tbl(['Perkara','Butiran'],[
+    ['Tajuk',`Buku Pengurusan Kokurikulum ${y}`],['Sekolah',`${escapeHTML(s.name)} (${s.code.includes('ISI')?PD:escapeHTML(s.code)})`],
+    ['Penerbit','Unit Kokurikulum'],['Disediakan oleh',escapeHTML(s.suKoko)+' (Setiausaha Kokurikulum)'],['Disemak oleh',escapeHTML((committeeList().find(c=>/pengerusi/i.test(c.role))||{}).teacher||'')+' (PK Kokurikulum)'],
+    ['Disahkan oleh',escapeHTML(s.gpk)],['Status','<b style="color:#dc2626">DRAF UNTUK PENGESAHAN SEKOLAH</b>'],['Tarikh semakan terakhir',PD],['No. rujukan / edisi',PD]])}`;
+
+  const perutusan = `${sub('Perutusan Guru Besar')}${p('Ruang ini disediakan untuk perutusan Guru Besar. '+PD)}<div style="border:1px dashed #94a3b8;height:70px;margin-top:4px"></div><p style="font-size:10px;margin-top:6px"><b>${escapeHTML(s.gpk)}</b><br/>Guru Besar, ${escapeHTML(s.name)}</p>`;
+
+  const toc = `${sub('Isi Kandungan')}${tbl(['Bab','Tajuk','Halaman'],babList.map(b=>[b[0],b[1],PD]))}
+    ${p('Nota: nombor halaman bergantung kepada susun atur akhir selepas dokumen disunting. Selepas Cetak/Simpan PDF atau suntingan Word, isi nombor halaman dan sahkan sepadan dengan setiap bab.')}`;
+
+  const b1 = bab(1,'Maklumat Am & Profil Sekolah') + tbl(['Perkara','Butiran'],[
+    ['Nama sekolah',escapeHTML(s.name)],['Kod sekolah',s.code.includes('ISI')?PD:escapeHTML(s.code)],['Pejabat Pendidikan Daerah',escapeHTML(s.ppd)],
+    ['Alamat',escapeHTML(s.address||'')],['No. telefon / e-mel',PD],['Jenis / peringkat / kategori sekolah','Sekolah Jenis Kebangsaan (Tamil), peringkat rendah. Kategori (cth: Harian Biasa / Bantuan Kerajaan) '+PD],
+    ['Tahun penubuhan',PD],['Moto',PD],['Visi',PD],['Misi',PD],['Piagam pelanggan',PD],['Lencana & identiti sekolah',PD+' (lampirkan lencana rasmi; jangan direka semula)']])
+    + sub('Sejarah Ringkas Sekolah') + p(PD) + '</div>';
+
+  const b2 = bab(2,'Data Asas Guru, AKP, Murid & Kemudahan') + tbl(['Perkara','Data','Status'],[
+    ['Bilangan guru (termasuk Guru Besar) dalam senarai jawatankuasa 2027',String(s.teachers.length),'Daripada Carta Organisasi 2027. Sahkan opsyen/gred jika perlu'],
+    ['Bilangan Anggota Kumpulan Pelaksana (AKP)',PD,'Tiada dalam bahan rujukan'],
+    ['Bilangan murid mengikut tahun / kelas',PD,'Tiada dalam bahan rujukan'],
+    ['Bilangan murid berdaftar dalam portal KOKO',appData.students.length?String(appData.students.length):'Belum dimasukkan '+PD,'Dari portal'],
+    ['Kemudahan (padang, dewan, bilik, stor sukan, makmal komputer)',PD,'Tiada dalam bahan rujukan']])
+    + p('Nilai kosong bermakna maklumat belum tersedia dan bukan sifar.') + '</div>';
+
+  const b3 = bab(3,'Carta Organisasi & Struktur Kepimpinan') + sub('Jawatankuasa Induk Kokurikulum '+y)
+    + tbl(['Bil','Jawatan','Nama'],committeeList().map((c,i)=>[i+1,escapeHTML(c.role),/BELUM/i.test(c.teacher)?PD+' '+escapeHTML(c.teacher):escapeHTML(c.teacher)]))
+    + sub('Guru Rumah Sukan') + tbl(['Rumah','Guru'],(appData.rumahSukan||[]).map(r=>[escapeHTML(r.name),escapeHTML(r.teacher)]))
+    + p('Carta kepimpinan penuh sekolah (Guru Besar, PK, Guru Penolong dan lain-lain) '+PD+'. Hanya struktur kokurikulum disahkan daripada dokumen yang dibekalkan.') + '</div>';
+
+  const b4 = bab(4,'Pengurusan Pentadbiran, Kurikulum, HEM & Pendidikan Digital')
+    + p('Bab ini merangkumi pengurusan sekolah secara keseluruhan. Bahan rujukan yang dibekalkan hanya meliputi Unit Kokurikulum, maka butiran di bawah belum tersedia.')
+    + tbl(['Bidang','Pegawai bertanggungjawab','Dokumen / SOP rujukan','Status'],
+      [...bab4.map(t=>[t,PD,PD,'Belum dibekalkan']),
+       ...['Kurikulum: panitia, jadual waktu, PdP, pentaksiran, intervensi','HEM: kehadiran, disiplin, kebajikan, bantuan, bimbingan & kaunseling, 3K (kebersihan, kesihatan, keselamatan)','Pendidikan digital: penggunaan teknologi, pengurusan data, keselamatan siber'].map(t=>[t,PD,PD,'Belum dibekalkan'])]) + '</div>';
+
+  const dasarRows = appData.dasar.map((d,i)=>[i+1,escapeHTML(d[0]),escapeHTML(d[1])+' '+CAD]);
+  const b5 = bab(5,'Pengurusan Kokurikulum')
+    + sub('5.1 Ketetapan Pengoperasian') + tbl(['Bil','Perkara','Butiran'],dasarRows)
+    + p('Perkara di atas ialah draf kerja sistem portal dan belum disahkan sebagai keputusan mesyuarat sekolah atau ketetapan rasmi KPM. Pentadbir perlu menyemak dengan pekeliling kokurikulum semasa KPM/JPN/PPD.')
+    + sub('5.2 Senarai Unit, Guru Penasihat & Bilangan AJK') + tbl(['Bil','Bidang','Unit','Guru Penasihat','Bil. guru AJK'],units.map((u,i)=>[i+1,escapeHTML(u.category),'<b>'+escapeHTML(u.name)+'</b>',escapeHTML(u.coordinator||''),String((u.members||[]).length)]))
+    + sub('5.3 Senarai AJK Setiap Unit') + tbl(['Unit','Guru Penasihat (K) & AJK'],units.map(u=>['<b>'+escapeHTML(u.name)+'</b>','<b>'+escapeHTML(u.coordinator||'')+' (K)</b>'+((u.members||[]).filter(m=>m!==u.coordinator).length?'; '+(u.members||[]).filter(m=>m!==u.coordinator).map(escapeHTML).join('; '):'')]))
+    + sub('5.4 Pentaksiran: PAJSK & SEGAK') + p('Penyelaras PAJSK: '+escapeHTML((committeeList().find(c=>/pajsk/i.test(c.role))||{}).teacher||'')+'. Penyelaras SEGAK: '+PD+'. Jadual pelaksanaan, tarikh tutup kemasukan markah dan kaedah pengiraan mengikut arahan KPM terkini '+PD+'.')
+    + sub('5.5 Rekod Keahlian Murid') + p('Senarai keahlian murid dalam tiga bidang direkod melalui Portal e-KOKO. Jumlah murid direkod pada masa dokumen ini dijana: '+(appData.students.length||('belum dimasukkan '+PD))+'.') + '</div>';
+
+  const b6 = bab(6,'Jawatankuasa, Keanggotaan & Program Khas')
+    + sub('6.1 Penyelaras Program Khas Kokurikulum '+y) + tbl(['Bil','Program','Penyelaras'],(appData.programs||[]).map((q,i)=>[i+1,'<b>'+escapeHTML(q.name)+'</b>',escapeHTML(q.coordinator)]))
+    + sub('6.2 AJK Program (jika ada)') + tbl(['Program','AJK'],(appData.programs||[]).filter(q=>q.ajk&&q.ajk.length).map(q=>['<b>'+escapeHTML(q.name)+'</b>',q.ajk.map(escapeHTML).join('; ')]))
+    + sub('6.3 Bidang Tugas & Hasil Kerja') + tbl(['Jawatankuasa / Program','Bidang tugas','Hasil kerja'],(appData.programs||[]).map(q=>[escapeHTML(q.name),PD,PD]))
+    + sub('6.4 Direktori Guru') + tbl(['Bil','Nama Guru'],S().teachers.map((t,i)=>[i+1,escapeHTML(t)])) + '</div>';
+
+  const b7 = bab(7,'Pelan Strategik, Taktikal, Operasi & Pengurusan Risiko')
+    + sub('7.1 Pelan Strategik (3–5 tahun)') + tbl(['Teras / Matlamat','Strategi','Tempoh'],[[PD,PD,PD],[PD,PD,PD]])
+    + sub('7.2 Pelan Taktikal') + p('Program tahunan mengikut Bab 9 dan Bab 6. '+CAD)
+    + sub('7.3 Pelan Operasi') + tbl(['Aktiviti','Tarikh','Penyelaras','Bajet','Status'],(appData.programs||[]).map(q=>[escapeHTML(q.name),PD,escapeHTML(q.coordinator),PD,'Belum dirancang']))
+    + sub('7.4 Daftar Risiko Kokurikulum') + p(CAD+' Senarai awal untuk dibincangkan dalam mesyuarat.')
+    + tbl(['Risiko','Kesan','Kawalan cadangan','Pemilik risiko'],[
+      ['Kecederaan semasa sukan/aktiviti luar','Keselamatan murid','Semakan padang & peralatan, kotak kecemasan, surat kebenaran waris',PD],
+      ['Kehadiran murid rendah dalam perjumpaan','Pencapaian PAJSK terjejas','Pemantauan e-Kehadiran mingguan, hubungi waris',PD],
+      ['Rekod OPR/kehadiran tidak lengkap','Fail kokurikulum tidak lengkap','Tarikh akhir penghantaran, semakan bulanan',PD],
+      ['Cuaca buruk','Aktiviti terbatal','Pelan aktiviti dalam dewan / ganti',PD],
+      ['Kekurangan guru penasihat unit','Aktiviti tidak teratur','Agihan semula tugas dalam mesyuarat',PD]]) + '</div>';
+
+  const kpi = [
+    ['Peratus kehadiran murid dalam perjumpaan kokurikulum','(Jumlah murid hadir ÷ jumlah murid berdaftar) × 100','Portal e-Kehadiran','Setiausaha Kokurikulum','Bulanan'],
+    ['Peratus murid berdaftar 3 bidang (1M1S)','(Murid berdaftar ketiga-tiga bidang ÷ murid sasaran) × 100','Pangkalan data murid portal','Setiausaha Kokurikulum','Awal sesi & setiap penggal'],
+    ['Peratus laporan OPR dihantar mengikut perjumpaan dilaksanakan','(OPR dihantar ÷ perjumpaan dilaksanakan) × 100','Arkib OPR portal','Guru penasihat unit','Bulanan'],
+    ['Peratus murid yang rekod SEGAK direkod','(Murid direkod SEGAK ÷ murid sasaran) × 100','Rekod SEGAK','Penyelaras SEGAK','Setiap pusingan ujian'],
+    ['Peratus murid dengan markah PAJSK lengkap','(Murid lengkap PAJSK ÷ murid sasaran) × 100','Sistem PAJSK / rekod sekolah','Penyelaras PAJSK','Setiap penggal'],
+    ['Bilangan penyertaan & pencapaian di luar sekolah','Kiraan penyertaan / kemenangan mengikut peringkat','Rekod pencapaian murid','Penyelaras Sukan','Setiap penggal']];
+  const b8 = bab(8,'Petunjuk Prestasi Utama (KPI)') + p(CAD+' Tajuk KPI dan formula ialah rangka kerja. Data asas dan sasaran '+PD+' dan tidak boleh dianggap sifar.')
+    + tbl(['Bil','KPI','Data asas','Sasaran '+y,'Formula','Sumber data','Pegawai','Kekerapan'],kpi.map((k,i)=>[i+1,k[0],PD,PD,k[1],k[2],k[3],k[4]])) + '</div>';
+
+  const evs = [...appData.takwimEvents].sort((a,b)=>a.date.localeCompare(b.date));
+  const b9 = bab(9,'Takwim Tahunan '+y)
+    + p('Berdasarkan Surat Siaran KPM Bil. 1 Tahun 2026: Kalendar Akademik Tahun 2027, Kumpulan B (Selangor). Sesi persekolahan: 4 Januari – 3 Disember 2027.')
+    + sub('9.1 Penggal & Cuti Persekolahan') + tbl(['Perkara','Tarikh'],(appData.penggal||[]).map(r=>[escapeHTML(r[0]),escapeHTML(r[1])]))
+    + sub('9.2 Kalendar 12 Bulan') + build12MonthCalendarHTML(y)
+    + sub('9.3 Senarai Peristiwa') + tbl(['Tarikh','Peristiwa','Sumber / Status'],evs.map(ev=>[fmtRange(ev),escapeHTML(ev.title),off(ev.id)?'Rasmi KPM (SS Bil. 1/2026)':(ev.type==='mesyuarat'||ev.type==='perjumpaan')?CAD+' '+PD+' tarikh sebenar':'Perlu disahkan dengan warta kerajaan Selangor']))
+    + '</div>';
+
+  const blank = (n,cols)=>Array.from({length:n},(_,i)=>[i+1,...Array(cols-1).fill('&nbsp;')]);
+  const lamp = bab('L','Lampiran')
+    + sub('Lampiran A: Borang Kehadiran Perjumpaan Unit') + p('Unit: ________________ &nbsp; Tarikh: __________ &nbsp; Perjumpaan Ke-: ____')
+    + tbl(['Bil','Nama murid','Kelas','Hadir','Tidak hadir','Sebab'],blank(10,6))
+    + sub('Lampiran B: Templat Laporan Aktiviti (OPR)') + tbl(['Perkara','Butiran'],['Unit','Tarikh & masa','Tempat','Bilangan hadir','Tajuk aktiviti','Objektif','Ringkasan pelaksanaan','Nilai sivik / KBAT','Refleksi / impak','Gambar (2 keping)'].map(x=>[x,'&nbsp;']))
+    + sub('Lampiran C: Senarai Semak Bulanan Unit') + tbl(['Bil','Perkara','Ya','Tidak','Catatan'],['Kehadiran direkod','OPR dihantar','Senarai ahli dikemas kini','Peralatan diperiksa','Surat kebenaran waris lengkap'].map((x,i)=>[i+1,x,'☐','☐','&nbsp;']))
+    + sub('Lampiran D: Jadual Bertugas Perhimpunan Kokurikulum') + tbl(['Bulan','Unit bertugas','Guru bertugas','Catatan'],blank(6,4).map((r,i)=>['&nbsp;','&nbsp;','&nbsp;','&nbsp;']))
+    + sub('Lampiran E: Direktori Penyelaras Unit') + tbl(['Unit','Penyelaras','No. telefon'],units.map(u=>[escapeHTML(u.name),escapeHTML(u.coordinator||''),PD]))
+    + sub('Lampiran F: Borang Surat Kebenaran Waris') + p('Templat surat kebenaran waris mengikut format sekolah '+PD) + '</div>';
+
+  const pend = `${bab('P','Senarai PERLU DIISI & Perkara Pengesahan Pentadbir')}
+    ${sub('A. Maklumat PERLU DIISI')}<ol style="font-size:10.5px;line-height:1.6;margin:4px 0 4px 18px">
+    <li>Kod sekolah, no. telefon, e-mel, tahun penubuhan, kategori sekolah.</li><li>Lencana, moto, visi, misi, piagam pelanggan dan sejarah sekolah.</li>
+    <li>Perutusan Guru Besar, no. rujukan dan tarikh semakan.</li><li>Bilangan AKP, bilangan murid mengikut kelas, kemudahan sekolah.</li>
+    <li>Bab 4: pegawai dan SOP bagi pentadbiran, sumber manusia, kewangan, aset, mesyuarat, kurikulum, HEM dan digital.</li>
+    <li>Penyelaras SEGAK, Naib Pengerusi II, nama pemilik risiko dan KPI (data asas &amp; sasaran).</li>
+    <li>Tarikh sebenar mesyuarat induk dan program kokurikulum; bajet program.</li><li>Pelan strategik, bidang tugas dan hasil kerja jawatankuasa.</li><li>Nombor halaman isi kandungan.</li></ol>
+    ${sub('B. Percanggahan / Kekurangan Bahan Rujukan')}<ol style="font-size:10.5px;line-height:1.6;margin:4px 0 4px 18px">
+    <li>Jawatan Pn. Visalatchy a/p Diakarasa: "PK Pentadbiran" dalam carta organisasi tetapi "PK Kurikulum" dalam buku jawatankuasa. Perlu disahkan.</li>
+    <li>Fail "Carta Organisasi Program-Program Khas 2026" mengandungi maklumat yang sama dengan carta 2027; data 2027 digunakan. Sahkan tiada perubahan.</li>
+    <li>Susun atur pecahan AJK BSMM dan Tunas Puteri dalam PDF bertindih; sahkan senarai akhir.</li>
+    <li>Cuti 17 Mei 2027 (Hari Raya Korban) dalam surat siaran KPM disenaraikan untuk Kelantan/Terengganu sahaja; cuti tambahan Kumpulan B bermula 18 Mei.</li></ol>
+    ${sub('C. Perkara Memerlukan Pengesahan Pentadbir')}<ol style="font-size:10.5px;line-height:1.6;margin:4px 0 4px 18px">
+    <li>Ketetapan pengoperasian dalam Bab 5.1 (1M1S, waktu perjumpaan, tempoh OPR, SEGAK) ialah CADANGAN, bukan ketetapan rasmi.</li>
+    <li>Hari kelepasan am Negeri Selangor selain yang tersenarai dalam surat siaran KPM.</li><li>KPI, pelan risiko dan sasaran.</li>
+    <li>Pekeliling kokurikulum, PAJSK dan SEGAK terkini KPM/JPN Selangor/PPD Gombak belum disemak secara terperinci; sila sahkan nombor dan tarikh pekeliling sebelum dicetak.</li></ol></div>`;
+
+  const rujuk = `${bab('R','Rujukan')}${tbl(['Bil','Sumber','Jenis','Tarikh semakan'],[
+    [1,'Surat Siaran KPM Bil. 1 Tahun 2026: Kalendar Akademik Tahun 2027 bagi Sekolah Kerajaan dan Sekolah Bantuan Kerajaan KPM (Ruj. KPM.100-1/3/2 JLD14(11), bertarikh 2 Oktober 2026). Pautan rasmi: https://www.moe.gov.my/takwim','Ketetapan rasmi KPM','8 Disember 2026'],
+    [2,'Carta Organisasi Tahun 2027, SJK(T) Rawang','Dokumen sekolah (dibekalkan)','8 Disember 2026'],
+    [3,'Jawatankuasa Induk Kokurikulum 2027, SJK(T) Rawang','Dokumen sekolah (dibekalkan)','8 Disember 2026'],
+    [4,'Carta Organisasi Program-Program Khas 2026, SJK(T) Rawang','Dokumen sekolah (dibekalkan)','8 Disember 2026'],
+    [5,'Pekeliling kokurikulum, PAJSK, SEGAK dan arahan JPN Selangor/PPD Gombak',PD,PD]])}
+    ${p('Kandungan dibezakan sebagai: ketetapan rasmi (dirujuk kepada KPM), keputusan sekolah (daripada dokumen sekolah) dan cadangan (ditanda CADANGAN UNTUK PENGESAHAN SEKOLAH).')}</div>`;
+
+  return cover + `<div style="${brk}">${penerbitan}${perutusan}</div><div style="${brk}">${toc}</div>` + b1+b2+b3+b4+b5+b6+b7+b8+b9+lamp+pend+rujuk;
+}
+
+function exportDocumentWord(){
+  const content = document.getElementById('a4-print-target').innerHTML;
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Fail Kokurikulum ${escapeHTML(S().name)}</title>
+  <style>body{font-family:Arial,sans-serif;font-size:10pt}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #64748b;padding:5px;text-align:left}th{background:#0f2544;color:#fff}h1,h2,h4{text-align:center}</style></head><body>${content}</body></html>`;
+  const blob = new Blob(['\ufeff',html],{type:'application/msword'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `Fail_KOKO_${S().name.replace(/[^A-Za-z0-9]+/g,'_')}_${activeDocType.toUpperCase()}.doc`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+  showToast("Dokumen Word (.doc) dimuat turun!","success");
+}
+
+// ===== JAWATANKUASA =====
+function renderProgramsAndMembers(){
+  const rc = {Biru:'bg-blue-100 text-blue-900 border-blue-300', Kuning:'bg-yellow-100 text-yellow-900 border-yellow-300', Hijau:'bg-emerald-100 text-emerald-900 border-emerald-300', Merah:'bg-rose-100 text-rose-900 border-rose-300'};
+  document.getElementById('jk-rumah').innerHTML = `<h4 class="font-extrabold text-sm mb-2">Guru Rumah Sukan</h4><div class="grid grid-cols-2 lg:grid-cols-4 gap-3">` +
+    (appData.rumahSukan||[]).map(r=>`<div class="p-3 rounded-xl border ${rc[r.name.split(' ')[1]]||'bg-slate-50 border-slate-200'}"><p class="text-[10px] font-extrabold uppercase">${escapeHTML(r.name)}</p><p class="font-extrabold text-xs mt-1">${escapeHTML(r.teacher)}</p></div>`).join('') + `</div>`;
+  document.getElementById('jk-programs').innerHTML = `<h4 class="font-extrabold text-sm mb-2">Jawatankuasa Program Khas Kokurikulum 2027</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-3">` +
+    (appData.programs||[]).map(p=>`<div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200"><p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">${escapeHTML(p.name)}</p>
+      <p class="text-[11px] text-slate-500 mt-1">Penyelaras</p><p class="font-extrabold text-xs text-[#0f2544]">${escapeHTML(p.coordinator)}</p>
+      ${(p.ajk&&p.ajk.length)?`<p class="text-[11px] text-slate-500 mt-1.5">AJK</p><ul class="text-[11px] text-slate-700 space-y-0.5">${p.ajk.map(a=>`<li>• ${escapeHTML(a)}</li>`).join('')}</ul>`:''}</div>`).join('') + `</div>`;
+  document.getElementById('jk-unit-members').innerHTML = `<h4 class="font-extrabold text-sm mb-2">Guru Penasihat &amp; AJK Setiap Unit</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-3">` +
+    getAllUnitsFlat().map(u=>`<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="flex items-center justify-between gap-2"><p class="font-extrabold text-xs">${escapeHTML(u.name)}</p><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">${escapeHTML(u.category)}</span></div>
+      <p class="text-[11px] mt-1.5"><span class="text-slate-500">Guru Penasihat (K):</span> <b class="text-[#0f2544]">${escapeHTML(u.coordinator||'-')}</b></p>
+      <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${(u.members||[]).filter(m=>m!==u.coordinator).map(escapeHTML).join(' • ')||'-'}</p></div>`).join('') + `</div>`;
+}
+function renderJawatankuasaAndTeachers(){
+  renderProgramsAndMembers();
+  document.getElementById('jk-committee-grid').innerHTML = committeeList().map(c=>`<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">${escapeHTML(c.role)}</p><p class="font-extrabold text-xs text-[#0f2544] mt-1">${escapeHTML(c.teacher)}</p></div>`).join('');
+  renderTeacherDirectory();
+}
+function renderTeacherDirectory(){
+  const q = (document.getElementById('teacher-search-input').value||'').trim().toLowerCase();
+  const roleMap = {}; const add=(t,r)=>{(roleMap[t]=roleMap[t]||[]).push(r);};
+  committeeList().forEach(c=>{ (c.teacher||'').split(' & ').forEach(n => add(n.trim(), c.role)); });
+  getAllUnitsFlat().forEach(u=>{
+    add(u.coordinator, `Guru Penasihat ${u.name}`);
+    (u.members||[]).filter(m=>m!==u.coordinator).forEach(m=>add(m, `AJK ${u.name}`));
+  });
+  (appData.programs||[]).forEach(p=>{ p.coordinator.split(/ & | • /).forEach(n => add(n.replace(/ \(.*\)$/,'').trim(), `Penyelaras ${p.name}`)); });
+  (appData.rumahSukan||[]).forEach(r=>add(r.teacher, `Guru ${r.name}`));
+  const list = S().teachers.filter(t => !q || t.toLowerCase().includes(q) || (roleMap[t]||[]).some(r=>r.toLowerCase().includes(q)));
+  document.getElementById('teacher-dir-count').textContent = `${list.length} / ${S().teachers.length} Guru`;
+  document.getElementById('teacher-directory-grid').innerHTML = list.map((t,i)=>{
+    const roles = roleMap[t]||[];
+    return `<div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/60"><div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-[#0f2544] text-gold-400 font-extrabold text-[11px] flex items-center justify-center">${i+1}</span><h4 class="font-extrabold text-xs">${escapeHTML(t)}</h4></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">${roles.length} Tugas</span></div>
+      <ul class="mt-2 space-y-1">${roles.length?roles.map(r=>`<li class="text-[11px] bg-white px-2.5 py-1.5 rounded-lg border border-slate-100 font-semibold text-slate-700">${escapeHTML(r)}</li>`).join(''):'<li class="text-[11px] text-slate-400">Tiada tugas kokurikulum diagihkan.</li>'}</ul></div>`;
+  }).join('');
+}
+
+// ===== TETAPAN SEKOLAH =====
+function refreshTeacherSelects(){
+  const teachers = document.getElementById('set-teachers').value.split('\n').map(x=>x.trim().toUpperCase()).filter(Boolean);
+  document.querySelectorAll('.set-teacher-select').forEach(sel => { const cur = sel.value; sel.innerHTML = optHTML(teachers, teachers.includes(cur)?cur:teachers[0]); });
+}
+function openSettingsModal(){
+  if (!isAdmin) return; const s = S();
+  document.getElementById('set-name').value = s.name; document.getElementById('set-code').value = s.code;
+  document.getElementById('set-ppd').value = s.ppd; document.getElementById('set-password').value = s.password;
+  document.getElementById('set-gpk').value = s.gpk; document.getElementById('set-teachers').value = s.teachers.join('\n');
+  document.getElementById('set-committee').value = (s.committee||[]).map(c => `${c.role} | ${c.teacher}`).join('\n');
+  document.getElementById('modal-settings').classList.remove('hidden');
+}
+function saveSettings(e){
+  e.preventDefault(); if(!isAdmin) return;
+  const teachers = document.getElementById('set-teachers').value.split('\n').map(x=>x.trim().toUpperCase()).filter(Boolean);
+  const pick = (id) => { const v = document.getElementById(id).value; return teachers.includes(v) ? v : teachers[0]; };
+  Object.assign(S(), {
+    name: document.getElementById('set-name').value.trim(), code: document.getElementById('set-code').value.trim().toUpperCase(),
+    ppd: document.getElementById('set-ppd').value.trim(), password: document.getElementById('set-password').value.trim(),
+    gpk: document.getElementById('set-gpk').value.trim(), teachers,
+    committee: document.getElementById('set-committee').value.split('\n').map(l => l.split('|')).filter(p => p.length >= 2 && p[0].trim())
+      .map(p => ({ role: p[0].trim(), teacher: p.slice(1).join('|').trim().toUpperCase() }))
+  });
+  deriveRoles();
+  // pastikan penyelaras unit sah
+  getAllUnitsFlat(); Object.values(appData.units).forEach(arr => arr.forEach(u => { if (u.coordinator && !teachers.includes(u.coordinator)) u.coordinator = teachers[0]; }));
+  saveAppData(); closeModal('modal-settings'); applyBranding(); populateAllDropdowns(); refreshAllViews();
+  showToast("Tetapan sekolah disimpan!","success");
+}
+
+// ===== MODAL ADMIN =====
+function openAnnouncementModal(){ if(!isAdmin) return; ['ann-category','ann-title','ann-desc'].forEach(i=>document.getElementById(i).value=''); document.getElementById('modal-announcement').classList.remove('hidden'); }
+function addAnnouncement(e){
+  e.preventDefault(); if(!isAdmin) return;
+  appData.announcements.unshift({ id:`ann-${Date.now()}`, category:document.getElementById('ann-category').value.trim().toUpperCase(), tag:document.getElementById('ann-tag').value,
+    color:['blue','amber','emerald'][appData.announcements.length%3], title:document.getElementById('ann-title').value.trim(), desc:document.getElementById('ann-desc').value.trim() });
+  saveAppData(); closeModal('modal-announcement'); renderDashboard(); showToast("Hebahan disiarkan!","success");
+}
+function deleteAnnouncement(id){ if(!isAdmin) return; appData.announcements = appData.announcements.filter(a=>a.id!==id); saveAppData(); renderDashboard(); }
+function openTakwimModal(){ if(!isAdmin) return; document.getElementById('tk-title').value=''; document.getElementById('tk-badge').value='KOKO'; document.getElementById('modal-takwim').classList.remove('hidden'); }
+function addTakwimEvent(e){
+  e.preventDefault(); if(!isAdmin) return;
+  appData.takwimEvents.push({ id:`tk-${Date.now()}`, date:document.getElementById('tk-date').value, type:document.getElementById('tk-type').value, title:document.getElementById('tk-title').value.trim(), badge:document.getElementById('tk-badge').value.trim() });
+  saveAppData(); closeModal('modal-takwim'); renderDashboard(); renderDasarAndTakwim(); renderDocumentA4(); showToast("Takwim ditambah!","success");
+}
+function deleteTakwimEvent(id){ if(!isAdmin) return; appData.takwimEvents = appData.takwimEvents.filter(x=>x.id!==id); saveAppData(); renderDashboard(); renderDasarAndTakwim(); renderDocumentA4(); }
+function openStudentModal(id=null){
+  if(!isAdmin) return; populateAllDropdowns();
+  const g = i => document.getElementById(i);
+  if (id){
+    const s = appData.students.find(x=>x.id===id); if(!s) return;
+    g('modal-student-title').textContent="Sunting Rekod Murid"; g('edit-student-id').value=s.id; g('stu-name').value=s.name; g('stu-class').value=s.className;
+    g('stu-uniform').value=s.uniform; g('stu-club').value=s.club; g('stu-sport').value=s.sport; g('stu-pajsk').value=s.pajsk||''; g('stu-segak').value=s.segak||'Gred A (Cergas)';
+    g('stu-level').value=s.level||''; g('stu-achievement').value=s.achievement||'';
+  } else { g('modal-student-title').textContent="Tambah Murid Baharu"; g('edit-student-id').value=''; g('stu-name').value=''; g('stu-pajsk').value='80.0% (Gred A)'; g('stu-achievement').value=''; }
+  g('modal-student').classList.remove('hidden');
+}
+function saveStudentForm(e){
+  e.preventDefault(); if(!isAdmin) return;
+  const g = i => document.getElementById(i).value, editId = g('edit-student-id');
+  const obj = { id: editId?Number(editId):Date.now(), name:g('stu-name').trim().toUpperCase(), className:g('stu-class'), uniform:g('stu-uniform'), club:g('stu-club'), sport:g('stu-sport'),
+    pajsk:g('stu-pajsk').trim(), segak:g('stu-segak'), level:g('stu-level'), achievement:g('stu-achievement').trim() };
+  if (editId){ const i = appData.students.findIndex(s=>s.id===Number(editId)); if(i>=0) appData.students[i]=obj; } else appData.students.unshift(obj);
+  saveAppData(); closeModal('modal-student'); renderStudentsTable(); renderDashboard(); showToast("Data murid disimpan!","success");
+}
+function deleteStudent(id){ if(!isAdmin) return; appData.students = appData.students.filter(s=>s.id!==id); saveAppData(); renderStudentsTable(); renderDashboard(); }
+function openUnitModal(){
+  if(!isAdmin) return;
+  document.getElementById('manage-units-container').innerHTML = ["Badan Beruniform","Kelab & Persatuan","Sukan & Permainan"].map(cat=>`
+    <div class="border border-slate-200 rounded-2xl p-3"><h4 class="text-xs font-extrabold text-[#0f2544] uppercase mb-2">${cat}</h4><div class="space-y-2">
+    ${appData.units[cat].map((u,i)=>`<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl text-xs"><span class="font-bold">${escapeHTML(u.name)}</span>
+      <select onchange="changeUnitCoordinator('${cat}',${i},this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-[11px] font-bold bg-white">${optHTML(S().teachers, u.coordinator||S().teachers[0])}</select></div>`).join('')}</div></div>`).join('');
+  document.getElementById('modal-units').classList.remove('hidden');
+}
+function changeUnitCoordinator(cat, i, t){ if(!isAdmin) return; appData.units[cat][i].coordinator = t; saveAppData(); renderJawatankuasaAndTeachers(); renderDocumentA4(); showToast("Penyelaras dikemas kini!","success"); }
+function exportCSV(){
+  if(!isAdmin) return;
+  const h = ["Bil","Nama Murid","Kelas","Badan Beruniform","Kelab & Persatuan","Sukan & Permainan","PAJSK","SEGAK","Peringkat","Pencapaian"];
+  const q = v => `"${String(v||'').replace(/"/g,'""')}"`;
+  const rows = appData.students.map((s,i)=>[i+1,q(s.name),q(s.className),q(s.uniform),q(s.club),q(s.sport),q(s.pajsk),q(s.segak),q(s.level),q(s.achievement)]);
+  const csv = "\uFEFF"+[h.join(","),...rows.map(r=>r.join(","))].join("\n");
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));
+  a.download = `Data_eKOKO_${S().name.replace(/[^A-Za-z0-9]+/g,'_')}.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+  showToast("CSV dieksport!","success");
+}
+function openResetModal(){ if(isAdmin) document.getElementById('modal-reset').classList.remove('hidden'); }
+function confirmResetData(){
+  if(!isAdmin) return; appData = clone(DEFAULT_DATA); saveAppData(); closeModal('modal-reset');
+  applyBranding(); populateAllDropdowns(); refreshAllViews(); showToast("Data dipulihkan kepada templat asal.","success");
+}
+
+// ===== UTILITI =====
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
+function fmtRange(ev){ return ev.end && ev.end!==ev.date ? `${formatDateMY(ev.date).slice(0,5)} – ${formatDateMY(ev.end)}` : formatDateMY(ev.date); }
+function formatDateMY(iso){ if(!iso) return "-"; const p=iso.split('-'); return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:iso; }
+function escapeHTML(s){ if(s===null||s===undefined) return ""; return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function showToast(msg, type="info"){
+  const box = document.getElementById('toast-container'), el = document.createElement('div');
+  el.className = `${type==='success'?'bg-emerald-600':type==='error'?'bg-rose-600':'bg-[#0f2544]'} text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 transition-all duration-300`;
+  el.innerHTML = `<i class="fa-solid fa-circle-info text-gold-400"></i> <span>${escapeHTML(msg)}</span>`;
+  box.appendChild(el); setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),300); },3000);
+}
+</script>
+</body>
+</html>
